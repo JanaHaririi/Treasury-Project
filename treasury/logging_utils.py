@@ -20,3 +20,26 @@ def get_logger(program: str) -> logging.Logger:
     logger.addHandler(stream)
     logger.addHandler(file_handler)
     return logger
+
+
+def short(value) -> str:
+    """First 8 hex digits of a value, to print next to a check."""
+    if isinstance(value, bool):
+        return str(value)
+    if isinstance(value, int):
+        return format(value, "x")[:8]
+    if isinstance(value, (bytes, bytearray)):
+        return bytes(value).hex()[:8]
+    return str(value)[:8]
+
+
+def log_check(logger: logging.Logger, event: str, check: str, ok: bool, **values) -> bool:
+    """Log one check with its values and return ok, so the caller can reject on False.
+
+    Example: log_check(logger, "login M1", "g^z = R*X^e", ok, R=R, e=e, z=z)
+    prints:  login M1: R=3f9a51c0 e=b21c07de z=77d0e912 g^z = R*X^e: OK
+    """
+    shown = " ".join(f"{name}={short(v)}" for name, v in values.items())
+    details = " ".join(part for part in (shown, check) if part)
+    logger.info("%s: %s: %s", event, details, "OK" if ok else "FAILED")
+    return ok

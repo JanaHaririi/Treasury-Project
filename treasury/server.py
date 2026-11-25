@@ -1,7 +1,6 @@
 """Runnable cleartext transport smoke-test server (not the secure M1 server)."""
-import argparse
-
-from .config import HOST, SERVER_PORT, validate_group
+from .cli import build_parser, parse_args
+from .config import GROUP, validate_group
 from .logging_utils import get_logger
 from .network import serve_forever
 
@@ -15,14 +14,10 @@ def handle(message: dict) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--name", default="server")
-    parser.add_argument("--host", default=HOST)
-    parser.add_argument("--port", type=int, default=SERVER_PORT)
-    parser.add_argument("--weak", choices=sorted(__import__("treasury.config", fromlist=["WEAKNESS_NAMES"]).WEAKNESS_NAMES))
-    args = parser.parse_args()
+    args = parse_args(build_parser("server"))
     validate_group()
     logger = get_logger(args.name)
+    logger.info("starting: group %s, t=%d, n=%d, weak=%s", GROUP, args.t, args.n, args.weak or "none")
     if args.weak:
         logger.warning("weakness requested: %s (implement the matching deliberate weakness)", args.weak)
     serve_forever(handle, args.host, args.port, logger)
