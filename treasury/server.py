@@ -2,6 +2,7 @@
 
 Run:  python -m treasury.server --name server
 Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
+Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2)
 
 After the handshake the messages still travel on the plain connection;
 P2 (task 1.4) switches them to the encrypted channel at the marked place.
@@ -27,10 +28,15 @@ def handle(message: dict) -> dict:
             "name": name, "message": "handshake done; encryption comes with task 1.4"}
 
 
-def load_identity(logger):
-    """The server's own private key, its certificate and founder.pub."""
+def load_identity(logger, cert_name: str | None = None):
+    """The server's own private key, its certificate and founder.pub.
+
+    cert_name (--cert) swaps in another certificate file, only for the task 1.2 demo."""
     try:
-        return load_own_private_key("server"), load_certificate("server"), load_founder_public_key()
+        certificate = load_certificate(cert_name or "server")
+        if cert_name:
+            logger.warning("DEMO: using certificate %s instead of the server's own", cert_name)
+        return load_own_private_key("server"), certificate, load_founder_public_key()
     except FileNotFoundError as exc:
         logger.error("missing key or certificate file (%s). Run first:\n"
                      "  python -m treasury.keys --name server   (and M1..M5)\n"
@@ -74,13 +80,16 @@ def serve_connection(conn, address, identity, args, logger) -> None:
 
 
 def main() -> None:
-    args = parse_args(build_parser("server"))
+    parser = build_parser("server")
+    parser.add_argument("--cert", default=None,
+                        help="use another certificate file, e.g. M1.bad-signer (task 1.2 demo)")
+    args = parse_args(parser)
     validate_group()
     logger = get_logger(args.name)
     logger.info("starting: group %s, t=%d, n=%d, weak=%s", GROUP, args.t, args.n, args.weak or "none")
     if args.weak == "unsigned-handshake":
         logger.warning("WEAK unsigned-handshake: the handshake is not signed (attack A1 only)")
-    identity = load_identity(logger)
+    identity = load_identity(logger, args.cert)
 
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
         listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)

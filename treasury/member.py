@@ -2,6 +2,7 @@
 
 Run:  python -m treasury.member --name M1
 Weak: python -m treasury.member --name M1 --weak unsigned-handshake   (attack A1)
+Demo: python -m treasury.member --name M1 --cert M1.bad-signer   (or M1.bad-group, task 1.2)
 
 After the handshake the messages still travel on the plain connection;
 P2 (task 1.4) switches them to the encrypted channel at the marked place.
@@ -18,10 +19,15 @@ from .keys import load_founder_public_key, load_own_private_key
 from .logging_utils import get_logger
 
 
-def load_identity(name: str, logger):
-    """This member's own private key, its certificate and founder.pub."""
+def load_identity(name: str, logger, cert_name: str | None = None):
+    """This member's own private key, its certificate and founder.pub.
+
+    cert_name (--cert) swaps in another certificate file, only for the task 1.2 demo."""
     try:
-        return load_own_private_key(name), load_certificate(name), load_founder_public_key()
+        certificate = load_certificate(cert_name or name)
+        if cert_name:
+            logger.warning("DEMO: using certificate %s instead of %s's own", cert_name, name)
+        return load_own_private_key(name), certificate, load_founder_public_key()
     except FileNotFoundError as exc:
         logger.error("missing key or certificate file (%s). Run first:\n"
                      "  python -m treasury.keys --name %s\n"
@@ -30,13 +36,16 @@ def load_identity(name: str, logger):
 
 
 def main() -> None:
-    args = parse_args(build_parser("M1"))
+    parser = build_parser("M1")
+    parser.add_argument("--cert", default=None,
+                        help="use another certificate file, e.g. M1.bad-signer (task 1.2 demo)")
+    args = parse_args(parser)
     validate_group()
     logger = get_logger(args.name)
     logger.info("starting: group %s, t=%d, n=%d, weak=%s", GROUP, args.t, args.n, args.weak or "none")
     if args.weak == "unsigned-handshake":
         logger.warning("WEAK unsigned-handshake: the handshake is not signed (attack A1 only)")
-    own_key, own_cert, founder_pub = load_identity(args.name, logger)
+    own_key, own_cert, founder_pub = load_identity(args.name, logger, args.cert)
     signed = args.weak != "unsigned-handshake"
 
     result = None
