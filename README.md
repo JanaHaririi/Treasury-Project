@@ -44,6 +44,20 @@ The member sends a baseline `hello` message and the server logs and acknowledges
 
 Stop either program with Ctrl+C.
 
+## Registration and login (tasks 1.6 - 1.8)
+
+After the keys and certificates are made, start the server, then a member:
+
+```bash
+python -m treasury.server --name server
+python -m treasury.member --name M1                          # registers, then logs in both ways
+python -m treasury.member --name M2 --login interactive
+python -m treasury.member --name M2 --login noninteractive
+```
+
+The member keeps its login secret x_M in `runtime/data/<name>/login_secret.json`.
+The server keeps the first X_M of each member while it runs.
+
 ## Project layout
 
 ```text

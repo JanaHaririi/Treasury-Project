@@ -12,7 +12,8 @@
 - [ ] Founder-signed certificates; verify signature, group, expected name and expiry.
 - [ ] Signed ephemeral ECDH handshake; reject invalid/missing signatures.
 - [ ] HKDF-SHA256 directional keys and AES-256-GCM framing with monotonic counters.
-- [ ] Login-secret registration and interactive proof-of-knowledge login.
+- [x] Login-secret registration and interactive proof-of-knowledge login.
+- [x] Non-interactive login with a fresh N, accepted once.
 - [ ] Signed requests with strictly increasing sequence numbers.
 - [ ] Mandatory A1: implement `--weak unsigned-handshake`; demonstrate the MITM proxy and secure rejection.
 - [ ] Optional: choose from A2, A3, A4. Non-interactive login is only needed for A4.
