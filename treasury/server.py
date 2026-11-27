@@ -2,6 +2,7 @@
 
 Run:  python -m treasury.server --name server
 Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
+      python -m treasury.server --name server --weak no-encryption       (capture 1_plain, task 1.5)
 Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2)
 
 After the handshake every message travels on the AES-256-GCM channel
@@ -21,13 +22,14 @@ from .keys import load_founder_public_key, load_own_private_key
 from .logging_utils import get_logger
 
 
-def handle(message: dict) -> dict:
+def handle(message: dict, encrypted: bool = True) -> dict:
     """Messages after the handshake. Later tasks (logins, requests) add their ops here."""
     if message.get("type") != "hello":
         return {"ok": False, "error": "unsupported message"}
     name = message.get("name", "unknown")
+    channel = "the encrypted channel" if encrypted else "a PLAIN channel (--weak no-encryption)"
     return {"ok": True, "type": "hello-ack", "group": message.get("group"),
-            "name": name, "message": "handshake done; this reply came over the encrypted channel"}
+            "name": name, "message": f"handshake done; this reply came over {channel}"}
 
 
 def load_identity(logger, cert_name: str | None = None):
@@ -60,8 +62,10 @@ def serve_connection(conn, address, identity, args, logger) -> None:
                                       signed=signed, member_names=member_names(args.n))
 
             # Task 1.4: from here on, every frame is encrypted (y is erased inside).
+            #          --weak no-encryption (task 1.5) gives a plain channel instead.
             channel = open_channel(result, "server", lambda data: send_frame(conn, data),
-                                   lambda: recv_frame(conn), log=logger)
+                                   lambda: recv_frame(conn), log=logger,
+                                   encrypt=args.weak != "no-encryption")
             send, recv = channel.send, channel.recv
 
             while True:
@@ -70,7 +74,7 @@ def serve_connection(conn, address, identity, args, logger) -> None:
                     logger.info("%s closed the connection", result.member_name)
                     break
                 logger.info("message from %s: %s", result.member_name, message)
-                send(handle(message))
+                send(handle(message, encrypted=args.weak != "no-encryption"))
         except HandshakeError:
             pass  # already logged by the handshake; closing the connection
         except (ProtocolError, OSError) as exc:
@@ -93,6 +97,8 @@ def main() -> None:
     logger.info("starting: group %s, t=%d, n=%d, weak=%s", GROUP, args.t, args.n, args.weak or "none")
     if args.weak == "unsigned-handshake":
         logger.warning("WEAK unsigned-handshake: the handshake is not signed (attack A1 only)")
+    if args.weak == "no-encryption":
+        logger.warning("WEAK no-encryption: frames after the handshake are NOT encrypted (capture 1_plain only)")
     identity = load_identity(logger, args.cert)
 
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:

@@ -153,21 +153,74 @@ class SecureChannel:
 
 
 # ---------------------------------------------------------------------------
+# Task 1.5 (29 Nov): --weak no-encryption, only for capture 1_plain
+# ---------------------------------------------------------------------------
+
+class PlainChannel:
+    """WEAK: the handshake has run, but every frame is the plain JSON bytes.
+
+    Same send(dict) / recv() as SecureChannel, so nothing else changes. Used
+    only to make capture 1_plain, where Wireshark shows R, z and the request.
+    """
+
+    def __init__(self, send_raw, recv_raw, log=None, peer: str = "peer"):
+        self.send_raw = send_raw
+        self.recv_raw = recv_raw
+        self.log = log
+        self.peer = peer
+        self.sent = 0
+        self.received = 0
+
+    def send(self, value) -> None:
+        data = canonical_json(value)
+        self.send_raw(data)
+        self.sent += 1
+        self._log(f"WEAK no-encryption: sent PLAIN frame #{self.sent - 1} to {self.peer} "
+                  f"({len(data)} bytes, readable in Wireshark)")
+
+    def recv(self):
+        data = self.recv_raw()
+        if data is None:
+            return None
+        try:
+            value = json.loads(data.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._log(f"frame from {self.peer} is not plain JSON (is the other side encrypting?), "
+                      f"closing connection")
+            raise ChannelError("frame is not plain JSON")
+        self.received += 1
+        self._log(f"WEAK no-encryption: received PLAIN frame #{self.received - 1} from {self.peer}")
+        return value
+
+    def _log(self, message: str) -> None:
+        if self.log is not None:
+            self.log.warning(message)
+
+
+# ---------------------------------------------------------------------------
 # Task 1.4 (28 Nov): plug the channel into P1's handshake
 # ---------------------------------------------------------------------------
 
-def open_channel(result, role: str, send_raw, recv_raw, log=None) -> SecureChannel:
-    """Turn a finished handshake into this side's encrypted channel.
+def open_channel(result, role: str, send_raw, recv_raw, log=None, encrypt: bool = True):
+    """Turn a finished handshake into this side's channel.
 
     result: the HandshakeResult from member_handshake / server_handshake.
     role:   "member" or "server" (decides which key sends and which receives).
     send_raw / recv_raw: framing.send_frame / recv_frame bound to the socket.
+    encrypt=False is --weak no-encryption (task 1.5): a PlainChannel instead.
 
     x (or y) is erased right after the keys are derived: nothing needs it
     again, and without it nobody can recompute the session keys later.
     """
     if role not in ("member", "server"):
         raise ValueError("role must be 'member' or 'server'")
+    if not encrypt:
+        result.erase()
+        peer = "server" if role == "member" else result.member_name
+        if log is not None:
+            log.warning(f"WEAK no-encryption: handshake with {peer} done, {'x' if role == 'member' else 'y'} "
+                        f"erased, NO session keys: every frame from now on is sent in clear")
+        return PlainChannel(send_raw, recv_raw, log=log, peer=peer)
     m_to_s, s_to_m = derive_directional_keys(result.shared_secret(), result.member_name,
                                              result.X_hex, result.Y_hex)
     result.erase()

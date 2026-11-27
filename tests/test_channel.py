@@ -1,5 +1,6 @@
 """Task 1.4 tests: session keys, the AES-256-GCM channel with strict counters,
-and the channel plugged into the handshake and the real server."""
+and the channel plugged into the handshake and the real server.
+Task 1.5 tests: --weak no-encryption sends plain frames after the handshake."""
 import argparse
 import logging
 import socket
@@ -12,8 +13,9 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 from treasury import server as server_program
 from treasury.certificates import create_certificate
-from treasury.channel import (ChannelError, SecureChannel, channel_info, derive_directional_keys,
-                              open_channel)
+from treasury.channel import (ChannelError, PlainChannel, SecureChannel, channel_info,
+                              derive_directional_keys, open_channel)
+from treasury.cli import build_parser, parse_args
 from treasury.config import GROUP
 from treasury.encoding import canonical_json, sha256
 from treasury.framing import ProtocolError, recv_frame, recv_json, send_frame, send_json
@@ -166,8 +168,8 @@ class SocketTests(unittest.TestCase):
             right.close()
 
 
-class PluggedIntoHandshakeTests(unittest.TestCase):
-    """28 Nov: the channel runs after P1's handshake, inside the real server code."""
+class ServerFixture(unittest.TestCase):
+    """A real server.serve_connection on one end of a socket pair (no tests of its own)."""
 
     def setUp(self):
         self.founder = generate_keypair()
@@ -178,11 +180,11 @@ class PluggedIntoHandshakeTests(unittest.TestCase):
         self.logger.addHandler(logging.NullHandler())
         self.logger.propagate = False
 
-    def connect(self):
+    def connect(self, server_weak=None, member_encrypt=True):
         """Start server.serve_connection on one end of a socket pair; return the member end."""
         member_sock, server_sock = socket.socketpair()
         identity = (self.server_key, self.server_cert, self.founder.public_key())
-        args = argparse.Namespace(weak=None, n=5)
+        args = argparse.Namespace(weak=server_weak, n=5)
         self.thread = threading.Thread(target=server_program.serve_connection,
                                        args=(server_sock, "test", identity, args, self.logger))
         self.thread.start()
@@ -194,8 +196,13 @@ class PluggedIntoHandshakeTests(unittest.TestCase):
         def send_raw(data):
             sent.append(data)
             send_frame(member_sock, data)
-        channel = open_channel(result, "member", send_raw, lambda: recv_frame(member_sock))
+        channel = open_channel(result, "member", send_raw, lambda: recv_frame(member_sock),
+                               encrypt=member_encrypt)
         return channel, result, member_sock, sent
+
+
+class PluggedIntoHandshakeTests(ServerFixture):
+    """28 Nov: the channel runs after P1's handshake, inside the real server code."""
 
     def test_hello_over_the_encrypted_channel(self):
         channel, result, sock, sent = self.connect()
@@ -221,6 +228,37 @@ class PluggedIntoHandshakeTests(unittest.TestCase):
         frame = bytearray(channel.encrypt(b'{"type":"hello"}'))
         frame[20] ^= 0x01
         send_frame(sock, bytes(frame))
+        self.assertIsNone(recv_frame(sock))
+        self.thread.join(5)
+
+
+
+class NoEncryptionTests(ServerFixture):
+    """29 Nov, task 1.5: --weak no-encryption. The handshake runs, then plain frames."""
+
+    def test_option_is_accepted(self):
+        args = parse_args(build_parser("server"), ["--weak", "no-encryption"])
+        self.assertEqual(args.weak, "no-encryption")
+
+    def test_plain_hello_with_weak_server(self):
+        channel, result, sock, sent = self.connect(server_weak="no-encryption", member_encrypt=False)
+        self.assertIsInstance(channel, PlainChannel)
+        self.assertIsNone(result.ephemeral_private)          # x still erased
+        channel.send({"type": "hello", "name": "M1"})
+        self.assertEqual(channel.recv()["type"], "hello-ack")
+        self.assertIn(b'"type":"hello"', sent[0])            # readable on the wire
+        sock.close()
+        self.thread.join(5)
+
+    def test_secure_server_closes_on_a_plain_member(self):
+        channel, _, sock, _ = self.connect(server_weak=None, member_encrypt=False)
+        channel.send({"type": "hello"})
+        self.assertIsNone(recv_frame(sock))                 # server could not decrypt: closed
+        self.thread.join(5)
+
+    def test_weak_server_closes_on_an_encrypting_member(self):
+        channel, _, sock, _ = self.connect(server_weak="no-encryption", member_encrypt=True)
+        channel.send({"type": "hello"})
         self.assertIsNone(recv_frame(sock))
         self.thread.join(5)
 

@@ -2,6 +2,7 @@
 
 Run:  python -m treasury.member --name M1
 Weak: python -m treasury.member --name M1 --weak unsigned-handshake   (attack A1)
+      python -m treasury.member --name M1 --weak no-encryption       (capture 1_plain, task 1.5)
 Demo: python -m treasury.member --name M1 --cert M1.bad-signer   (or M1.bad-group, task 1.2)
 
 After the handshake every message travels on the AES-256-GCM channel
@@ -47,6 +48,8 @@ def main() -> None:
     logger.info("starting: group %s, t=%d, n=%d, weak=%s", GROUP, args.t, args.n, args.weak or "none")
     if args.weak == "unsigned-handshake":
         logger.warning("WEAK unsigned-handshake: the handshake is not signed (attack A1 only)")
+    if args.weak == "no-encryption":
+        logger.warning("WEAK no-encryption: frames after the handshake are NOT encrypted (capture 1_plain only)")
     own_key, own_cert, founder_pub = load_identity(args.name, logger, args.cert)
     signed = args.weak != "unsigned-handshake"
 
@@ -61,8 +64,10 @@ def main() -> None:
                                       log=logger, signed=signed)
 
             # Task 1.4: from here on, every frame is encrypted (x is erased inside).
+            #          --weak no-encryption (task 1.5) gives a plain channel instead.
             channel = open_channel(result, "member", lambda data: send_frame(sock, data),
-                                   lambda: recv_frame(sock), log=logger)
+                                   lambda: recv_frame(sock), log=logger,
+                                   encrypt=args.weak != "no-encryption")
             send, recv = channel.send, channel.recv
 
             message = {"type": "hello", "group": GROUP, "name": args.name}
