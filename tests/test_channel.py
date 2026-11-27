@@ -1,17 +1,24 @@
-"""Task 1.4 tests: session keys and the AES-256-GCM channel with strict counters."""
+"""Task 1.4 tests: session keys, the AES-256-GCM channel with strict counters,
+and the channel plugged into the handshake and the real server."""
+import argparse
+import logging
 import socket
+import threading
 import unittest
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
-from treasury.channel import ChannelError, SecureChannel, channel_info, derive_directional_keys
+from treasury import server as server_program
+from treasury.certificates import create_certificate
+from treasury.channel import (ChannelError, SecureChannel, channel_info, derive_directional_keys,
+                              open_channel)
 from treasury.config import GROUP
 from treasury.encoding import canonical_json, sha256
-from treasury.framing import ProtocolError, recv_frame, send_frame
-from treasury.handshake import point_hex
-from treasury.keys import generate_keypair
+from treasury.framing import ProtocolError, recv_frame, recv_json, send_frame, send_json
+from treasury.handshake import member_handshake, point_hex
+from treasury.keys import generate_keypair, public_key_pem
 
 
 def session():
@@ -157,6 +164,65 @@ class SocketTests(unittest.TestCase):
         finally:
             left.close()
             right.close()
+
+
+class PluggedIntoHandshakeTests(unittest.TestCase):
+    """28 Nov: the channel runs after P1's handshake, inside the real server code."""
+
+    def setUp(self):
+        self.founder = generate_keypair()
+        self.server_key, self.m1_key = generate_keypair(), generate_keypair()
+        cert = lambda name, key: create_certificate(self.founder, name, public_key_pem(key)).to_dict()
+        self.server_cert, self.m1_cert = cert("server", self.server_key), cert("M1", self.m1_key)
+        self.logger = logging.getLogger("treasury.test-server")
+        self.logger.addHandler(logging.NullHandler())
+        self.logger.propagate = False
+
+    def connect(self):
+        """Start server.serve_connection on one end of a socket pair; return the member end."""
+        member_sock, server_sock = socket.socketpair()
+        identity = (self.server_key, self.server_cert, self.founder.public_key())
+        args = argparse.Namespace(weak=None, n=5)
+        self.thread = threading.Thread(target=server_program.serve_connection,
+                                       args=(server_sock, "test", identity, args, self.logger))
+        self.thread.start()
+        self.addCleanup(member_sock.close)
+        result = member_handshake(lambda v: send_json(member_sock, v), lambda: recv_json(member_sock),
+                                  "M1", self.m1_key, self.m1_cert, self.founder.public_key())
+        sent = []
+
+        def send_raw(data):
+            sent.append(data)
+            send_frame(member_sock, data)
+        channel = open_channel(result, "member", send_raw, lambda: recv_frame(member_sock))
+        return channel, result, member_sock, sent
+
+    def test_hello_over_the_encrypted_channel(self):
+        channel, result, sock, sent = self.connect()
+        self.assertIsNone(result.ephemeral_private)          # x erased after the keys
+        channel.send({"type": "hello", "name": "M1"})
+        reply = channel.recv()
+        self.assertEqual(reply["type"], "hello-ack")
+        self.assertEqual(sent[0][:12], bytes(12))           # first frame has counter 0
+        sock.close()
+        self.thread.join(5)
+
+    def test_server_closes_on_a_replayed_frame(self):
+        channel, _, sock, sent = self.connect()
+        channel.send({"type": "hello"})
+        channel.recv()
+        send_frame(sock, sent[0])                           # same frame again (counter 0)
+        self.assertIsNone(recv_frame(sock))                 # server closed the connection
+        self.thread.join(5)
+        self.assertFalse(self.thread.is_alive())
+
+    def test_server_closes_on_a_changed_frame(self):
+        channel, _, sock, _ = self.connect()
+        frame = bytearray(channel.encrypt(b'{"type":"hello"}'))
+        frame[20] ^= 0x01
+        send_frame(sock, bytes(frame))
+        self.assertIsNone(recv_frame(sock))
+        self.thread.join(5)
 
 
 if __name__ == "__main__":

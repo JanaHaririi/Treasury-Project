@@ -150,3 +150,34 @@ class SecureChannel:
     def _log(self, level: str, message: str) -> None:
         if self.log is not None:
             getattr(self.log, level)(message)
+
+
+# ---------------------------------------------------------------------------
+# Task 1.4 (28 Nov): plug the channel into P1's handshake
+# ---------------------------------------------------------------------------
+
+def open_channel(result, role: str, send_raw, recv_raw, log=None) -> SecureChannel:
+    """Turn a finished handshake into this side's encrypted channel.
+
+    result: the HandshakeResult from member_handshake / server_handshake.
+    role:   "member" or "server" (decides which key sends and which receives).
+    send_raw / recv_raw: framing.send_frame / recv_frame bound to the socket.
+
+    x (or y) is erased right after the keys are derived: nothing needs it
+    again, and without it nobody can recompute the session keys later.
+    """
+    if role not in ("member", "server"):
+        raise ValueError("role must be 'member' or 'server'")
+    m_to_s, s_to_m = derive_directional_keys(result.shared_secret(), result.member_name,
+                                             result.X_hex, result.Y_hex)
+    result.erase()
+    if role == "member":
+        send_key, receive_key, peer, own = m_to_s, s_to_m, "server", "x"
+    else:
+        send_key, receive_key, peer, own = s_to_m, m_to_s, result.member_name, "y"
+    if log is not None:
+        info_hash = channel_info(result.member_name, result.X_hex, result.Y_hex)[-32:].hex()[:8]
+        log.info(f"session keys with {peer}: HKDF-SHA256 info=ICS505|{GROUP}|channel|{info_hash}..., "
+                 f"64 bytes -> member->server key + server->member key; {own} erased; "
+                 f"AES-256-GCM channel ON, counters start at 0")
+    return SecureChannel(send_key, receive_key, send_raw, recv_raw, log=log, peer=peer)

@@ -1,11 +1,12 @@
-"""Treasury server: signed handshake (task 1.3), then messages over the connection.
+"""Treasury server: signed handshake (task 1.3), then the encrypted channel (task 1.4).
 
 Run:  python -m treasury.server --name server
 Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
 Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2)
 
-After the handshake the messages still travel on the plain connection;
-P2 (task 1.4) switches them to the encrypted channel at the marked place.
+After the handshake every message travels on the AES-256-GCM channel
+(channel.py). send/recv are swapped for the channel's, so the message loop
+below works the same as before.
 """
 import socket
 import threading
@@ -13,7 +14,8 @@ import threading
 from .certificates import load_certificate
 from .cli import build_parser, member_names, parse_args
 from .config import GROUP, SOCKET_TIMEOUT_SECONDS, validate_group
-from .framing import ProtocolError, recv_json, send_json
+from .channel import open_channel
+from .framing import ProtocolError, recv_frame, recv_json, send_frame, send_json
 from .handshake import HandshakeError, server_handshake
 from .keys import load_founder_public_key, load_own_private_key
 from .logging_utils import get_logger
@@ -25,7 +27,7 @@ def handle(message: dict) -> dict:
         return {"ok": False, "error": "unsupported message"}
     name = message.get("name", "unknown")
     return {"ok": True, "type": "hello-ack", "group": message.get("group"),
-            "name": name, "message": "handshake done; encryption comes with task 1.4"}
+            "name": name, "message": "handshake done; this reply came over the encrypted channel"}
 
 
 def load_identity(logger, cert_name: str | None = None):
@@ -57,8 +59,10 @@ def serve_connection(conn, address, identity, args, logger) -> None:
             result = server_handshake(send, recv, own_key, own_cert, founder_pub, log=logger,
                                       signed=signed, member_names=member_names(args.n))
 
-            # --- P2 (task 1.4): replace send/recv here with the encrypted channel,
-            #     using result.shared_secret(), then call result.erase(). ---
+            # Task 1.4: from here on, every frame is encrypted (y is erased inside).
+            channel = open_channel(result, "server", lambda data: send_frame(conn, data),
+                                   lambda: recv_frame(conn), log=logger)
+            send, recv = channel.send, channel.recv
 
             while True:
                 message = recv()
