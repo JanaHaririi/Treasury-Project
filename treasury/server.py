@@ -1,26 +1,113 @@
-"""Runnable cleartext transport smoke-test server (not the secure M1 server)."""
-from .cli import build_parser, parse_args
-from .config import GROUP, validate_group
+"""Treasury server: signed handshake (task 1.3), then messages over the connection.
+
+Run:  python -m treasury.server --name server
+Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
+Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2)
+
+After the handshake the messages still travel on the plain connection;
+P2 (task 1.4) switches them to the encrypted channel at the marked place.
+"""
+import socket
+import threading
+
+from .certificates import load_certificate
+from .cli import build_parser, member_names, parse_args
+from .config import GROUP, SOCKET_TIMEOUT_SECONDS, validate_group
+from .framing import ProtocolError, recv_json, send_json
+from .handshake import HandshakeError, server_handshake
+from .keys import load_founder_public_key, load_own_private_key
 from .logging_utils import get_logger
-from .network import serve_forever
 
 
 def handle(message: dict) -> dict:
+    """Messages after the handshake. Later tasks (logins, requests) add their ops here."""
     if message.get("type") != "hello":
-        return {"ok": False, "error": "unsupported baseline message"}
+        return {"ok": False, "error": "unsupported message"}
     name = message.get("name", "unknown")
     return {"ok": True, "type": "hello-ack", "group": message.get("group"),
-            "name": name, "message": "TCP/JSON baseline works; protocol security is not implemented"}
+            "name": name, "message": "handshake done; encryption comes with task 1.4"}
+
+
+def load_identity(logger, cert_name: str | None = None):
+    """The server's own private key, its certificate and founder.pub.
+
+    cert_name (--cert) swaps in another certificate file, only for the task 1.2 demo."""
+    try:
+        certificate = load_certificate(cert_name or "server")
+        if cert_name:
+            logger.warning("DEMO: using certificate %s instead of the server's own", cert_name)
+        return load_own_private_key("server"), certificate, load_founder_public_key()
+    except FileNotFoundError as exc:
+        logger.error("missing key or certificate file (%s). Run first:\n"
+                     "  python -m treasury.keys --name server   (and M1..M5)\n"
+                     "  python -m treasury.founder certify", exc)
+        raise SystemExit(1)
+
+
+def serve_connection(conn, address, identity, args, logger) -> None:
+    own_key, own_cert, founder_pub = identity
+    signed = args.weak != "unsigned-handshake"
+    result = None
+    with conn:
+        conn.settimeout(SOCKET_TIMEOUT_SECONDS)
+        send = lambda value: send_json(conn, value)
+        recv = lambda: recv_json(conn)
+        try:
+            logger.info("connection from %s: starting handshake", address)
+            result = server_handshake(send, recv, own_key, own_cert, founder_pub, log=logger,
+                                      signed=signed, member_names=member_names(args.n))
+
+            # --- P2 (task 1.4): replace send/recv here with the encrypted channel,
+            #     using result.shared_secret(), then call result.erase(). ---
+
+            while True:
+                message = recv()
+                if message is None:
+                    logger.info("%s closed the connection", result.member_name)
+                    break
+                logger.info("message from %s: %s", result.member_name, message)
+                send(handle(message))
+        except HandshakeError:
+            pass  # already logged by the handshake; closing the connection
+        except (ProtocolError, OSError) as exc:
+            logger.warning("connection from %s closed: %s", address, exc)
+        except Exception as exc:
+            logger.exception("connection from %s failed: %s", address, exc)
+        finally:
+            if result is not None:
+                result.erase()
+                logger.info("connection with %s ended: y erased", result.member_name)
 
 
 def main() -> None:
-    args = parse_args(build_parser("server"))
+    parser = build_parser("server")
+    parser.add_argument("--cert", default=None,
+                        help="use another certificate file, e.g. M1.bad-signer (task 1.2 demo)")
+    args = parse_args(parser)
     validate_group()
     logger = get_logger(args.name)
     logger.info("starting: group %s, t=%d, n=%d, weak=%s", GROUP, args.t, args.n, args.weak or "none")
-    if args.weak:
-        logger.warning("weakness requested: %s (implement the matching deliberate weakness)", args.weak)
-    serve_forever(handle, args.host, args.port, logger)
+    if args.weak == "unsigned-handshake":
+        logger.warning("WEAK unsigned-handshake: the handshake is not signed (attack A1 only)")
+    identity = load_identity(logger, args.cert)
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        listener.bind((args.host, args.port))
+        listener.listen()
+        listener.settimeout(1.0)  # lets Ctrl+C stop the server on Windows
+        logger.info("listening on %s:%d", args.host, args.port)
+        try:
+            while True:
+                try:
+                    conn, address = listener.accept()
+                except socket.timeout:
+                    continue
+                threading.Thread(target=serve_connection,
+                                 args=(conn, address, identity, args, logger),
+                                 daemon=True).start()
+        except KeyboardInterrupt:
+            logger.info("server stopped")
 
 
 if __name__ == "__main__":
