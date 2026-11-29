@@ -1,20 +1,99 @@
-"""Milestone 1 proof-of-knowledge login."""
+"""Milestone 1, tasks 1.6 - 1.8: registration and login (Person 3).
 
-def register_login_secret(name: str, p: int, q: int, g: int) -> tuple[int, int]:
-    """TODO: choose x_M in Z_q and return (secret x_M, public X_M=g^x_M mod p)."""
-    raise NotImplementedError
+1.6 Registration: the member picks a login secret x_M in Z_q (not its ECDSA key)
+    and sends X_M = g^x_M mod p once. The server keeps the first X_M for each name.
+
+1.7 Interactive login:
+    member -> server   R = g^k mod p        (fresh k)
+    server -> member   e                    (random 128 bits)
+    member -> server   z = k + e*x_M mod q
+    server accepts if  g^z = R * X_M^e mod p
+
+1.8 Non-interactive login:
+    server -> member   N                    (fresh random 128 bits)
+    member -> server   R = g^k, z = k + e*x_M mod q  with  e = H("login", name, X_M, R, N)
+    server recomputes e, checks g^z = R * X_M^e mod p, and accepts each N only once.
+
+It works because g^z = g^(k + e*x_M) = g^k * (g^x_M)^e = R * X_M^e.
+"""
+import json
+import secrets
+
+from .config import G, P, Q, is_group_element
+from .encoding import H
+from .keys import private_key_file
 
 
-def make_interactive_response(x_M: int, challenge: int, q: int) -> tuple[int, int]:
-    """TODO: produce fresh R=g^k and z=k+e*x_M mod q."""
-    raise NotImplementedError
+# ---------- 1.6 Registration ----------
+
+def new_login_secret() -> tuple[int, int]:
+    """Pick x_M in Z_q and return (x_M, X_M = g^x_M mod p)."""
+    x_M = secrets.randbelow(Q - 1) + 1
+    return x_M, pow(G, x_M, P)
 
 
-def verify_interactive_login(R: int, z: int, e: int, X_M: int, p: int, q: int, g: int) -> bool:
-    """TODO: check group element and g^z = R * X_M^e mod p."""
-    raise NotImplementedError
+def login_secret_file(name: str):
+    """runtime/data/<name>/login_secret.json, in the member's own folder."""
+    return private_key_file(name).parent / "login_secret.json"
 
 
-def make_noninteractive_response(*args, **kwargs):
-    """TODO: implement non_interactive response"""
-    raise NotImplementedError
+def load_or_create_login_secret(name: str) -> tuple[int, int]:
+    """The member keeps the same x_M, so it registers only one X_M."""
+    path = login_secret_file(name)
+    if path.exists():
+        x_M = int(json.loads(path.read_text())["x_M"], 16)
+        return x_M, pow(G, x_M, P)
+    x_M, X_M = new_login_secret()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"x_M": format(x_M, "x")}))
+    return x_M, X_M
+
+
+# ---------- 1.7 Interactive login ----------
+
+def make_R() -> tuple[int, int]:
+    """Member: fresh k and R = g^k mod p. Returns (k, R). Never reuse k."""
+    k = secrets.randbelow(Q - 1) + 1
+    return k, pow(G, k, P)
+
+
+def make_challenge() -> int:
+    """Server: random 128-bit e."""
+    return secrets.randbits(128)
+
+
+def make_z(k: int, x_M: int, e: int) -> int:
+    """Member: z = k + e*x_M mod q."""
+    return (k + e * x_M) % Q
+
+
+def check_login(R: int, z: int, e: int, X_M: int) -> bool:
+    """Server: R must be a group element, z in Z_q, and g^z = R * X_M^e mod p."""
+    if not is_group_element(R) or not 0 <= z < Q:
+        return False
+    return pow(G, z, P) == R * pow(X_M, e, P) % P
+
+
+# ---------- 1.8 Non-interactive login ----------
+
+def make_nonce() -> int:
+    """Server: fresh random 128-bit N."""
+    return secrets.randbits(128)
+
+
+def login_hash(name: str, X_M: int, R: int, N: int) -> int:
+    """e = H("login", name, X_M, R, N)."""
+    return H("login", name, X_M, R, N, q=Q)
+
+
+def make_noninteractive_login(name: str, x_M: int, X_M: int, N: int) -> tuple[int, int, int]:
+    """Member: returns (R, z, e). Only R and z are sent."""
+    k, R = make_R()
+    e = login_hash(name, X_M, R, N)
+    return R, make_z(k, x_M, e), e
+
+
+def check_noninteractive_login(name: str, R: int, z: int, X_M: int, N: int) -> tuple[bool, int]:
+    """Server: recompute e with its own N, then the same check. Returns (ok, e)."""
+    e = login_hash(name, X_M, R, N)
+    return check_login(R, z, e, X_M), e
