@@ -1,5 +1,5 @@
 """Treasury server: signed handshake (task 1.3), the encrypted channel (task 1.4),
-then registration and login (tasks 1.6 - 1.8).
+then registration and login (tasks 1.6 - 1.8), and the founder's commitments (task 2.2).
 
 Run:  python -m treasury.server --name server
 Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
@@ -22,6 +22,7 @@ from .handshake import HandshakeError, server_handshake
 from .keys import load_founder_public_key, load_own_private_key
 from .logging_utils import get_logger, log_check, short
 from . import login
+from . import commitments_server
 
 
 # Tasks 1.6 - 1.8: the first X_M of each member, shared by all connections.
@@ -49,6 +50,8 @@ def handle(message: dict, name: str, pending: dict, logger, encrypted: bool = Tr
     except (KeyError, TypeError, ValueError):
         logger.warning("%s from %s: bad message, rejected", kind, name)
         return {"ok": False, "error": f"bad {kind} message"}
+    if kind == "get-commitments":
+        return commitments_server.get_commitments_reply(name, logger)  # task 2.2
     if kind == "hello":
         channel = "the encrypted channel" if encrypted else "a PLAIN channel (--weak no-encryption)"
         return {"ok": True, "type": "hello-ack", "group": message.get("group"),
@@ -137,6 +140,17 @@ def serve_connection(conn, address, identity, args, logger) -> None:
         send = lambda value: send_json(conn, value)
         recv = lambda: recv_json(conn)
         try:
+            # Task 2.2: the founder uploads its signed commitments (no handshake:
+            # they are public and the founder's signature protects them).
+            first = recv_json(conn)
+            if first is None:
+                return
+            if isinstance(first, dict) and first.get("type") == "upload-commitments":
+                send_json(conn, commitments_server.handle_upload(first, founder_pub, logger))
+                return
+            waiting = [first]
+            recv = lambda: waiting.pop() if waiting else recv_json(conn)
+
             logger.info("connection from %s: starting handshake", address)
             result = server_handshake(send, recv, own_key, own_cert, founder_pub, log=logger,
                                       signed=signed, member_names=member_names(args.n))
