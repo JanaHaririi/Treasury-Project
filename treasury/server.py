@@ -1,3 +1,5 @@
+"""Treasury server: signed handshake (task 1.3), the encrypted channel (task 1.4),
+then registration and login (tasks 1.6 - 1.8), and the founder's commitments (task 2.2).
 
 """Treasury server: signed handshake, encrypted channel, registration,
 login, signed requests and sequence-number replay protection.
@@ -15,7 +17,7 @@ from .handshake import HandshakeError, server_handshake
 from .keys import load_founder_public_key, load_own_private_key
 from .logging_utils import get_logger, log_check, short
 from . import login
-from .requests import verify_request
+from . import commitments_server
 
 
 # Tasks 1.6 - 1.8: the first X_M of each member, shared by all connections.
@@ -78,7 +80,8 @@ def handle(
     except (KeyError, TypeError, ValueError):
         logger.warning("%s from %s: bad message, rejected", kind, name)
         return {"ok": False, "error": f"bad {kind} message"}
-
+    if kind == "get-commitments":
+        return commitments_server.get_commitments_reply(name, logger)  # task 2.2
     if kind == "hello":
         channel = (
             "the encrypted channel"
@@ -349,6 +352,17 @@ def serve_connection(conn, address, identity, args, logger) -> None:
         recv = lambda: recv_json(conn)
 
         try:
+            # Task 2.2: the founder uploads its signed commitments (no handshake:
+            # they are public and the founder's signature protects them).
+            first = recv_json(conn)
+            if first is None:
+                return
+            if isinstance(first, dict) and first.get("type") == "upload-commitments":
+                send_json(conn, commitments_server.handle_upload(first, founder_pub, logger))
+                return
+            waiting = [first]
+            recv = lambda: waiting.pop() if waiting else recv_json(conn)
+
             logger.info("connection from %s: starting handshake", address)
 
             result = server_handshake(
