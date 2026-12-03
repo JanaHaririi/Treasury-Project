@@ -1,8 +1,12 @@
 """Treasury server: signed handshake (task 1.3), the encrypted channel (task 1.4),
-then registration and login (tasks 1.6 - 1.8), and the founder's commitments (task 2.2).
+registration and login (tasks 1.6 - 1.8), signed requests with sequence-number
+replay protection (task 1.9), the founder's commitments (task 2.2) and the
+vault (task 2.4).
 
-"""Treasury server: signed handshake, encrypted channel, registration,
-login, signed requests and sequence-number replay protection.
+Run:  python -m treasury.server --name server
+Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
+      python -m treasury.server --name server --weak no-encryption       (capture 1_plain, task 1.5)
+Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2)
 """
 
 import socket
@@ -18,6 +22,8 @@ from .keys import load_founder_public_key, load_own_private_key
 from .logging_utils import get_logger, log_check, short
 from . import login
 from . import commitments_server
+from . import vault_server
+from .requests import verify_request
 
 
 # Tasks 1.6 - 1.8: the first X_M of each member, shared by all connections.
@@ -82,6 +88,8 @@ def handle(
         return {"ok": False, "error": f"bad {kind} message"}
     if kind == "get-commitments":
         return commitments_server.get_commitments_reply(name, logger)  # task 2.2
+    if kind == "get-vault":
+        return vault_server.get_vault_reply(name, logger)  # task 2.4
     if kind == "hello":
         channel = (
             "the encrypted channel"
@@ -359,6 +367,11 @@ def serve_connection(conn, address, identity, args, logger) -> None:
                 return
             if isinstance(first, dict) and first.get("type") == "upload-commitments":
                 send_json(conn, commitments_server.handle_upload(first, founder_pub, logger))
+                return
+            # Task 2.4: the founder uploads its signed vault (c1, c2 and the encrypted
+            # file) the same way: public values, protected by the founder's signature.
+            if isinstance(first, dict) and first.get("type") == "upload-vault":
+                send_json(conn, vault_server.handle_upload(first, founder_pub, logger))
                 return
             waiting = [first]
             recv = lambda: waiting.pop() if waiting else recv_json(conn)
