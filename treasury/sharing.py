@@ -38,5 +38,20 @@ def verify_share(share: int, member_index: int, commitments: list[int], p: int, 
 
 
 def lagrange_coefficient(i: int, selected_indices: list[int], q: int) -> int:
-    """TODO (P2, task 2.7): coefficient at zero for selected member i; use modular inverses."""
-    raise NotImplementedError
+    """Task 2.7 (P2): lambda_i = product over j in S, j != i, of j * (j - i)^(-1) mod q.
+
+    S = selected_indices, the members whose shares are combined. Then
+    s = sum of lambda_i * s_i mod q for any t shares, so the server can use
+    lambda_i as exponents (D = product of d_i^lambda_i) without ever knowing s.
+    """
+    if len(set(selected_indices)) != len(selected_indices):
+        raise ValueError("member indices in S must be different")
+    if i not in selected_indices:
+        raise ValueError(f"member {i} is not in S")
+    if any(not 1 <= j < q for j in selected_indices):
+        raise ValueError("member indices must be in 1..q-1")
+    lam = 1
+    for j in selected_indices:
+        if j != i:
+            lam = lam * j * pow(j - i, -1, q) % q
+    return lam
