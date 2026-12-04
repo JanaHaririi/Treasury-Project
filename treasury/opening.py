@@ -1,18 +1,43 @@
-"""Milestone 2 verifiable decryption shares. A5 is mandatory."""
+"""Milestone 2 verifiable decryption shares (tasks 2.5 and 2.6, Person 3) and combining (task 2.7, Person 2).
 
-def make_decryption_share(share: int, member_index: int, c1: int, *args, **kwargs):
-    """TODO: d_i=c1^s_i and a Chaum-Pedersen equality-of-discrete-logs proof."""
-    raise NotImplementedError
+2.5: member i sends d_i = c1^(s_i) mod p with a proof that it used its real share s_i:
+     random w, T1 = g^w, T2 = c1^w, e = H("dec", i, c1, h_i, d_i, T1, T2), z = w + e*s_i mod q
+2.6: the server accepts d_i only if  g^z = T1 * h_i^e  and  c1^z = T2 * d_i^e  (mod p).
+
+Why it works: g^z = g^w * (g^s_i)^e = T1 * h_i^e, and c1^z = c1^w * (c1^s_i)^e = T2 * d_i^e.
+The same z passes both checks only if log_g(h_i) = log_c1(d_i), so a member who sends
+anything other than c1^(s_i) (for example d_i * g, attack A5) fails the second check.
+"""
+import secrets
+
+from .config import G, P, Q, is_group_element
+from .encoding import H
 
 
-def verify_decryption_share(*args, **kwargs) -> bool:
-    """TODO: verify both proof equations before accepting d_i.
+def proof_hash(i: int, c1: int, h_i: int, d: int, T1: int, T2: int) -> int:
+    """e = H("dec", i, c1, h_i, d_i, T1, T2)."""
+    return H("dec", i, c1, h_i, d, T1, T2, q=Q)
 
-    Mandatory A5 comparison: --weak no-proof must skip this verification;
-    secure mode must reject an invalid/missing proof and continue with valid
-    participants if at least t valid shares remain.
+
+def make_decryption_share(share: int, member_index: int, c1: int, h_i: int) -> dict:
+    """Task 2.5: d_i = c1^(s_i) and the proof. Returns {"d", "T1", "T2", "z"} as ints."""
+    d = pow(c1, share, P)
+    w = secrets.randbelow(Q)
+    T1, T2 = pow(G, w, P), pow(c1, w, P)
+    e = proof_hash(member_index, c1, h_i, d, T1, T2)
+    z = (w + e * share) % Q
+    return {"d": d, "T1": T1, "T2": T2, "z": z}
+
+
+def verify_decryption_share(member_index: int, c1: int, h_i: int, d: int, T1: int, T2: int, z: int) -> bool:
+    """Task 2.6: d_i, T1 and T2 must be group elements, z in Z_q, and both equations must hold.
+
+    With --weak no-proof the server does not call this (attack A5).
     """
-    raise NotImplementedError
+    if not (is_group_element(d) and is_group_element(T1) and is_group_element(T2)) or not 0 <= z < Q:
+        return False
+    e = proof_hash(member_index, c1, h_i, d, T1, T2)
+    return pow(G, z, P) == T1 * pow(h_i, e, P) % P and pow(c1, z, P) == T2 * pow(d, e, P) % P
 
 
 # ---------------------------------------------------------------------------
