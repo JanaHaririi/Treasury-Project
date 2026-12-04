@@ -58,6 +58,28 @@ python -m treasury.member --name M2 --login noninteractive
 The member keeps its login secret x_M in `runtime/data/<name>/login_secret.json`.
 The server keeps the first X_M of each member while it runs.
 
+## Opening the vault (tasks 2.5 - 2.7) and A5
+
+Founder setup first, with the server running:
+
+```bash
+python -m treasury.founder_shares
+python -m treasury.founder_upload
+python -m treasury.founder_vault
+```
+
+Each member that agrees sends a signed open-vault request and its decryption share
+with a proof. The vault opens when t shares are accepted:
+
+```bash
+python -m treasury.member --name M1 --open-vault
+python -m treasury.member --name M3 --open-vault
+python -m treasury.member --name M5 --open-vault
+```
+
+The opened file is written to `runtime/data/server/opened/`.
+A5 (cheating M3, `--weak no-proof`): see `docs/A5_DEMO.md` for the four-step demo.
+
 ## Project layout
 
 ```text

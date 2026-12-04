@@ -1,11 +1,12 @@
 """Treasury server: signed handshake (task 1.3), the encrypted channel (task 1.4),
 registration and login (tasks 1.6 - 1.8), signed requests with sequence-number
-replay protection (task 1.9), the founder's commitments (task 2.2) and the
-vault (task 2.4).
+replay protection (task 1.9), the founder's commitments (task 2.2), the
+vault (task 2.4) and opening it with checked decryption shares (tasks 2.5 - 2.7).
 
 Run:  python -m treasury.server --name server
 Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
       python -m treasury.server --name server --weak no-encryption       (capture 1_plain, task 1.5)
+      python -m treasury.server --name server --weak no-proof            (attack A5)
 Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2)
 """
 
@@ -23,6 +24,7 @@ from .logging_utils import get_logger, log_check, short
 from . import login
 from . import commitments_server
 from . import vault_server
+from . import opening_server
 from .requests import verify_request
 
 
@@ -43,7 +45,9 @@ def handle(
     public_key,
     pending: dict,
     logger,
-    encrypted: bool = True
+    encrypted: bool = True,
+    t: int = 3,
+    weak=None
 ) -> dict:
     """Handle messages after the handshake.
 
@@ -75,13 +79,21 @@ def handle(
             )
 
         if kind == "request":
-            return accept_signed_request(
+            reply = accept_signed_request(
                 message.get("request"),
                 name,
                 public_key,
                 pending,
                 logger
             )
+            # Task 2.5: a signed open-vault request lets this member send its decryption share.
+            if reply.get("ok") and message["request"].get("op") == "open-vault":
+                pending["open_request"] = True
+                logger.info("%s asks to open the vault (signed request seq %d)", name, reply["seq"])
+            return reply
+
+        if kind == "decryption-share":
+            return opening_server.handle_share(message, name, pending, t, weak, logger)  # task 2.6
 
     except (KeyError, TypeError, ValueError):
         logger.warning("%s from %s: bad message, rejected", kind, name)
@@ -423,7 +435,9 @@ def serve_connection(conn, address, identity, args, logger) -> None:
                     result.peer_public_key,
                     pending,
                     logger,
-                    encrypted=args.weak != "no-encryption"
+                    encrypted=args.weak != "no-encryption",
+                    t=getattr(args, "t", 3),
+                    weak=args.weak
                 )
 
                 send(response)
@@ -484,6 +498,12 @@ def main() -> None:
         logger.warning(
             "WEAK no-encryption: frames after the handshake are NOT encrypted "
             "(capture 1_plain only)"
+        )
+
+    if args.weak == "no-proof":
+        logger.warning(
+            "WEAK no-proof: decryption shares are accepted without checking a proof "
+            "(attack A5 only)"
         )
 
     identity = load_identity(logger, args.cert)

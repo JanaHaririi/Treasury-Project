@@ -1,6 +1,9 @@
 
 """Treasury member: signed handshake, encrypted channel, registration,
-login and signed requests.
+login and signed requests, and opening the vault (task 2.5).
+
+Open the vault: python -m treasury.member --name M1 --open-vault
+A5 demo:        python -m treasury.member --name M3 --open-vault --cheat
 """
 
 import socket
@@ -203,6 +206,18 @@ def main() -> None:
         help="how to log in after the handshake (default both)"
     )
 
+    parser.add_argument(
+        "--open-vault",
+        action="store_true",
+        help="task 2.5: after login, ask to open the vault and send my decryption share"
+    )
+
+    parser.add_argument(
+        "--cheat",
+        action="store_true",
+        help="attack A5: send d_i * g instead of d_i (use with --open-vault)"
+    )
+
     args = parse_args(parser)
     validate_group()
 
@@ -299,8 +314,16 @@ def main() -> None:
             ):
                 raise SystemExit(1)
 
+            # Task 2.5: open the vault instead of the example request.
+            # (imported here: member_opening imports member_commitments, which imports this file)
+            if args.open_vault:
+                from .member_opening import open_vault
+                if not open_vault(send, recv, own_key, founder_pub, args.name, logger,
+                                  weak=args.weak, cheat=args.cheat):
+                    raise SystemExit(1)
+
             # Task 1.9: send a signed request after login.
-            if not send_signed_request(
+            elif not send_signed_request(
                 send,
                 recv,
                 own_key,
