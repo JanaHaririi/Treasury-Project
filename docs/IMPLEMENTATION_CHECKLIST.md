@@ -22,9 +22,9 @@
 - [ ] General Shamir sharing for configurable `t` and `n`.
 - [ ] Signed public commitments and member-side share verification.
 - [ ] Encrypted vault file and erasure of founder's temporary secret values.
-- [ ] Decryption shares with equality-of-discrete-logs proofs.
+- [x] Decryption shares with equality-of-discrete-logs proofs.
 - [ ] Lagrange combination using any valid threshold-sized subset.
-- [ ] Mandatory A5: implement `--weak no-proof`; show invalid share damage and proof-based rejection.
+- [x] Mandatory A5: implement `--weak no-proof`; show invalid share damage and proof-based rejection.
 - [ ] Optional bonus A6: implement `--weak no-share-check`.
 
 ## Milestone 3 — private spending vote
