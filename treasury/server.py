@@ -1,3 +1,4 @@
+
 """Treasury server: signed handshake (task 1.3), the encrypted channel (task 1.4),
 registration and login (tasks 1.6 - 1.8), signed requests with sequence-number
 replay protection (task 1.9), the founder's commitments (task 2.2), the
@@ -7,7 +8,7 @@ Run:  python -m treasury.server --name server
 Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
       python -m treasury.server --name server --weak no-encryption       (capture 1_plain, task 1.5)
       python -m treasury.server --name server --weak no-proof            (attack A5)
-Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2)
+Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2 demo)
 """
 
 import socket
@@ -21,6 +22,7 @@ from .framing import ProtocolError, recv_frame, recv_json, send_frame, send_json
 from .handshake import HandshakeError, server_handshake
 from .keys import load_founder_public_key, load_own_private_key
 from .logging_utils import get_logger, log_check, short
+from .member_commitments import member_index
 from . import login
 from . import commitments_server
 from . import vault_server
@@ -79,29 +81,85 @@ def handle(
             )
 
         if kind == "request":
+            request = message.get("request")
+
+            # Task 2.3: validate the complaint details.
+            if (
+                isinstance(request, dict)
+                and request.get("op") == "share-complaint"
+            ):
+                body = request.get("body")
+
+                try:
+                    expected_index = member_index(name)
+                except (ValueError, KeyError):
+                    return {
+                        "ok": False,
+                        "type": "request-result",
+                        "error": "unknown member"
+                    }
+
+                if (
+                    not isinstance(body, dict)
+                    or isinstance(body.get("index"), bool)
+                    or not isinstance(body.get("index"), int)
+                    or body.get("index") != expected_index
+                    or body.get("reason") != "commitment-verification-failed"
+                ):
+                    logger.warning(
+                        "share complaint from %s rejected: invalid complaint details",
+                        name
+                    )
+                    return {
+                        "ok": False,
+                        "type": "request-result",
+                        "error": "invalid share complaint"
+                    }
+
             reply = accept_signed_request(
-                message.get("request"),
+                request,
                 name,
                 public_key,
                 pending,
                 logger
             )
-            # Task 2.5: a signed open-vault request lets this member send its decryption share.
-            if reply.get("ok") and message["request"].get("op") == "open-vault":
-                pending["open_request"] = True
-                logger.info("%s asks to open the vault (signed request seq %d)", name, reply["seq"])
+
+            if reply.get("ok") and isinstance(request, dict):
+                if request.get("op") == "open-vault":
+                    pending["open_request"] = True
+                    logger.info(
+                        "%s asks to open the vault (signed request seq %d)",
+                        name,
+                        reply["seq"]
+                    )
+
+                elif request.get("op") == "share-complaint":
+                    logger.warning(
+                        "SIGNED SHARE COMPLAINT: member=%s index=%d seq=%d; "
+                        "reason=%s; member refused to participate",
+                        name,
+                        expected_index,
+                        reply["seq"],
+                        request["body"]["reason"]
+                    )
+
             return reply
 
         if kind == "decryption-share":
-            return opening_server.handle_share(message, name, pending, t, weak, logger)  # task 2.6
+            return opening_server.handle_share(
+                message, name, pending, t, weak, logger
+            )  # task 2.6
 
     except (KeyError, TypeError, ValueError):
         logger.warning("%s from %s: bad message, rejected", kind, name)
         return {"ok": False, "error": f"bad {kind} message"}
+
     if kind == "get-commitments":
         return commitments_server.get_commitments_reply(name, logger)  # task 2.2
+
     if kind == "get-vault":
         return vault_server.get_vault_reply(name, logger)  # task 2.4
+
     if kind == "hello":
         channel = (
             "the encrypted channel"
@@ -377,14 +435,23 @@ def serve_connection(conn, address, identity, args, logger) -> None:
             first = recv_json(conn)
             if first is None:
                 return
+
             if isinstance(first, dict) and first.get("type") == "upload-commitments":
-                send_json(conn, commitments_server.handle_upload(first, founder_pub, logger))
+                send_json(
+                    conn,
+                    commitments_server.handle_upload(first, founder_pub, logger)
+                )
                 return
+
             # Task 2.4: the founder uploads its signed vault (c1, c2 and the encrypted
             # file) the same way: public values, protected by the founder's signature.
             if isinstance(first, dict) and first.get("type") == "upload-vault":
-                send_json(conn, vault_server.handle_upload(first, founder_pub, logger))
+                send_json(
+                    conn,
+                    vault_server.handle_upload(first, founder_pub, logger)
+                )
                 return
+
             waiting = [first]
             recv = lambda: waiting.pop() if waiting else recv_json(conn)
 
