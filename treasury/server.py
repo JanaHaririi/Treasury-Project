@@ -1,13 +1,14 @@
-
 """Treasury server: signed handshake (task 1.3), the encrypted channel (task 1.4),
 registration and login (tasks 1.6 - 1.8), signed requests with sequence-number
 replay protection (task 1.9), the founder's commitments (task 2.2), the
-vault (task 2.4) and opening it with checked decryption shares (tasks 2.5 - 2.7).
+vault (task 2.4), opening it with checked decryption shares (tasks 2.5 - 2.7),
+and ballot collection for the spending vote (task 3.3).
 
 Run:  python -m treasury.server --name server
 Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
       python -m treasury.server --name server --weak no-encryption       (capture 1_plain, task 1.5)
       python -m treasury.server --name server --weak no-proof            (attack A5)
+      python -m treasury.server --name server --weak unsigned-ballots    (attack A7, bonus)
 Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2 demo)
 """
 
@@ -27,6 +28,7 @@ from . import login
 from . import commitments_server
 from . import vault_server
 from . import opening_server
+from .ballot_box import ballot_box
 from .requests import verify_request
 
 
@@ -159,6 +161,12 @@ def handle(
 
     if kind == "get-vault":
         return vault_server.get_vault_reply(name, logger)  # task 2.4
+
+    if kind == "ballot":
+        return ballot_box.add(message, name, public_key, logger, weak=weak)  # task 3.3
+
+    if kind == "get-tally":
+        return ballot_box.tally_reply(message, name, logger)  # task 3.3 -> P3's 3.4
 
     if kind == "hello":
         channel = (
@@ -571,6 +579,12 @@ def main() -> None:
         logger.warning(
             "WEAK no-proof: decryption shares are accepted without checking a proof "
             "(attack A5 only)"
+        )
+
+    if args.weak == "unsigned-ballots":
+        logger.warning(
+            "WEAK unsigned-ballots: ballots are accepted without checking their "
+            "signature (attack A7 only)"
         )
 
     identity = load_identity(logger, args.cert)
