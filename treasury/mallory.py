@@ -6,11 +6,15 @@ Mandatory: A1 and A5 demonstrations.
 Task 1.11:
     python -m treasury.mallory --attack replay-frame [--frame 0]
     python -m treasury.mallory --attack change-frame [--frame 0]
+
+Bonus A3 (short login challenge), server run with --weak short-challenge:
+    python -m treasury.mallory --attack A3 --weak short-challenge
 """
 
 import argparse
 import socket
 import threading
+from contextlib import closing
 
 from .config import (
     HOST,
@@ -28,6 +32,8 @@ from .handshake import member_handshake, server_handshake, HandshakeError
 from .channel import open_channel
 from .certificates import load_certificate
 from .keys import load_founder_public_key
+from .config import G, P, Q
+from . import attack_a3, login
 
 
 def stop_writing(sock):
@@ -281,6 +287,69 @@ def run_a1(args, log):
             log.info("Mallory proxy stopped")
 
 
+DEFAULT_A3_RUNS = 5
+A3_MAX_ATTEMPTS = 300        # ~16 expected for a 4-bit challenge; a 128-bit one never succeeds
+
+
+def connect_as(name, host, port, log):
+    """Open the signed handshake and the encrypted channel as a member. Returns (sock, channel).
+
+    Mallory has M3's transport certificate and key (she can reach the server as M3);
+    what she lacks is the login secret x_M. A3 attacks that login, not the channel.
+    """
+    from .member import load_identity
+    own_key, own_cert, founder_pub = load_identity(name, log)
+    sock = socket.create_connection((host, port), timeout=SOCKET_TIMEOUT_SECONDS)
+    result = member_handshake(lambda v: send_json(sock, v), lambda: recv_json(sock),
+                              name, own_key, own_cert, founder_pub, log=log)
+    channel = open_channel(result, "member", lambda d: send_frame(sock, d),
+                           lambda: recv_frame(sock), log=log)
+    return sock, channel
+
+
+def public_login_key(name):
+    """M3's PUBLIC login key X_M = g^x_M. x_M is read only to produce the public value here;
+    the attack itself (attack_a3) uses X_M alone and never x_M."""
+    x_M, X_M = login.load_or_create_login_secret(name)
+    del x_M
+    return X_M
+
+
+def run_a3(args, log):
+    if args.weak != "short-challenge":
+        raise ValueError("A3 requires --weak short-challenge")
+
+    target = "M3"
+    X_M = public_login_key(target)
+    log.info("A3: attacking %s's interactive login; using only the public X_M=%s (never x_M)",
+             target, format(X_M, "x")[:8])
+    log.info("A3: Mallory bets the 4-bit challenge: R = g^z * X_M^(-e'), wins when e == e'")
+
+    counts = []
+    for run in range(1, args.runs + 1):
+        sock, channel = connect_as(target, args.host, args.server_port, log)
+        try:
+            # Registration takes no proof of knowing x_M, so Mallory registers the public X_M
+            # herself if the server has not seen it yet.
+            channel.send({"type": "register", "X_M": format(X_M, "x")})
+            channel.recv()
+            ok, attempts = attack_a3.brute_force(channel.send, channel.recv, X_M,
+                                                 A3_MAX_ATTEMPTS, logger=log)
+        finally:
+            sock.close()
+        counts.append(attempts if ok else None)
+        log.info("A3 run %d: %s after %d attempt(s)", run,
+                 "logged in WITHOUT x_M" if ok else "gave up", attempts)
+
+    wins = [c for c in counts if c is not None]
+    if wins:
+        log.warning("A3 summary over %d run(s): attempts = %s, average = %.1f (expected ~16 for a 4-bit challenge)",
+                    len(counts), wins, sum(wins) / len(wins))
+    else:
+        log.info("A3 summary over %d run(s): never logged in (secure 128-bit challenge)", len(counts))
+    return counts
+
+
 def main():
     parser = argparse.ArgumentParser(description="Treasury attack harness")
 
@@ -302,6 +371,8 @@ def main():
     parser.add_argument("--listen-port", type=int, default=MALLORY_PORT)
     parser.add_argument("--server-port", type=int, default=SERVER_PORT)
     parser.add_argument("--n", type=int, default=5)
+    parser.add_argument("--runs", type=int, default=DEFAULT_A3_RUNS,
+                        help="A3: how many brute-force runs to report (default 5)")
 
     args = parser.parse_args()
 
@@ -313,6 +384,9 @@ def main():
 
     if args.attack == "A1" and args.weak != "unsigned-handshake":
         parser.error("A1 requires --weak unsigned-handshake")
+
+    if args.attack == "A3" and args.weak != "short-challenge":
+        parser.error("A3 requires --weak short-challenge")
 
     validate_group()
     log = get_logger("mallory")
@@ -330,6 +404,10 @@ def main():
 
     if args.attack == "A1":
         run_a1(args, log)
+        return
+
+    if args.attack == "A3":
+        run_a3(args, log)
         return
 
     log.info("Selected %s using weakness %s", args.attack, args.weak)
