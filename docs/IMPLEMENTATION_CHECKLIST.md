@@ -29,7 +29,7 @@
 
 ## Milestone 3 — private spending vote
 - [ ] Signed spending request and unique vote number.
-- [ ] Encrypted yes/no ballot and ballot signature.
+- [x] Encrypted yes/no ballot and ballot signature.
 - [ ] Aggregate ciphertext without exposing individual votes.
 - [x] Threshold decryption of the aggregate and recovery of total yes votes.
 - [ ] Optional bonus A7: implement `--weak unsigned-ballots`.
