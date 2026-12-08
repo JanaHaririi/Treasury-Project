@@ -1,9 +1,9 @@
-
 """Treasury member: signed handshake, encrypted channel, registration,
 login and signed requests, and opening the vault (task 2.5).
 
 Open the vault: python -m treasury.member --name M1 --open-vault
 A5 demo:        python -m treasury.member --name M3 --open-vault --cheat
+Ballot:         python -m treasury.member --name M1 --ballot 1 --vote yes   (task 3.2)
 Vote total:     python -m treasury.member --name M1 --decrypt-vote 1   (task 3.4)
 """
 
@@ -214,6 +214,19 @@ def main() -> None:
     )
 
     parser.add_argument(
+        "--ballot",
+        type=int,
+        metavar="N",
+        help="task 3.2: after login, send my encrypted, signed ballot for vote N (needs --vote)"
+    )
+
+    parser.add_argument(
+        "--vote",
+        choices=["yes", "no"],
+        help="task 3.2: my vote for --ballot N (yes = 1, no = 0)"
+    )
+
+    parser.add_argument(
         "--decrypt-vote",
         type=int,
         metavar="N",
@@ -227,6 +240,10 @@ def main() -> None:
     )
 
     args = parse_args(parser)
+
+    if (args.ballot is None) != (args.vote is None):
+        parser.error("--ballot N and --vote yes|no go together")
+
     validate_group()
 
     logger = get_logger(args.name)
@@ -328,6 +345,13 @@ def main() -> None:
                 from .member_opening import open_vault
                 if not open_vault(send, recv, own_key, founder_pub, args.name, logger,
                                   weak=args.weak, cheat=args.cheat):
+                    raise SystemExit(1)
+
+            # Task 3.2: cast an encrypted, signed ballot.
+            elif args.ballot is not None:
+                from .member_ballot import cast_ballot
+                if not cast_ballot(send, recv, own_key, founder_pub, args.name,
+                                   args.ballot, 1 if args.vote == "yes" else 0, logger):
                     raise SystemExit(1)
 
             # Task 3.4: decrypt a vote's total.
