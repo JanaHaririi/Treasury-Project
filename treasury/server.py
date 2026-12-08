@@ -1,3 +1,4 @@
+
 """Treasury server: signed handshake (task 1.3), the encrypted channel (task 1.4),
 registration and login (tasks 1.6 - 1.8), signed requests with sequence-number
 replay protection (task 1.9), the founder's commitments (task 2.2), the
@@ -5,16 +6,16 @@ vault (task 2.4), opening it with checked decryption shares (tasks 2.5 - 2.7),
 and ballot collection for the spending vote (task 3.3).
 
 Run:  python -m treasury.server --name server
-Weak: python -m treasury.server --name server --weak unsigned-handshake   (attack A1)
-      python -m treasury.server --name server --weak no-encryption       (capture 1_plain, task 1.5)
-      python -m treasury.server --name server --weak no-proof            (attack A5)
-      python -m treasury.server --name server --weak unsigned-ballots    (attack A7, bonus)
-Demo: python -m treasury.server --name server --cert M2   (wrong-name certificate, task 1.2 demo)
+Weak: python -m treasury.server --name server --weak unsigned-handshake
+      python -m treasury.server --name server --weak no-encryption
+      python -m treasury.server --name server --weak no-proof
+      python -m treasury.server --name server --weak unsigned-ballots
 """
 
 import socket
 import threading
 
+from .vote_manager import vote_manager
 from .certificates import load_certificate
 from .cli import build_parser, member_names, parse_args
 from .config import GROUP, SOCKET_TIMEOUT_SECONDS, is_group_element, validate_group
@@ -85,6 +86,23 @@ def handle(
         if kind == "request":
             request = message.get("request")
 
+            # Task 3.1: validate the spending body BEFORE accepting the
+            # signed request, so an invalid body cannot consume a sequence number.
+            if (
+                isinstance(request, dict)
+                and request.get("op") == "spend"
+                and not isinstance(request.get("body"), dict)
+            ):
+                logger.warning(
+                    "spending request from %s rejected: invalid request body",
+                    name
+                )
+                return {
+                    "ok": False,
+                    "type": "request-result",
+                    "error": "invalid spending request body"
+                }
+
             # Task 2.3: validate the complaint details.
             if (
                 isinstance(request, dict)
@@ -143,6 +161,22 @@ def handle(
                         expected_index,
                         reply["seq"],
                         request["body"]["reason"]
+                    )
+
+                # Task 3.1: open a vote after the signed spending request
+                # has passed signature and sequence-number verification.
+                elif request.get("op") == "spend":
+                    body = request["body"]
+                    vote_number = vote_manager.open_vote(name, body)
+                    reply["vote"] = vote_number
+
+                    logger.info(
+                        "SPENDING VOTE OPENED: vote=%d requester=%s "
+                        "amount=%s reason=%s",
+                        vote_number,
+                        name,
+                        body.get("amount"),
+                        body.get("reason")
                     )
 
             return reply
