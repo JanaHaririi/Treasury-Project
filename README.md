@@ -94,6 +94,19 @@ python -m treasury.member --name M5 --decrypt-vote 1
 The server checks each proof, combines the t shares into g^T, finds T by trying
 0, 1, ..., number of ballots, and logs whether the request passed (T >= 3).
 
+## Bonus attack A3 (short login challenge)
+
+The interactive-login challenge is 4 bits under `--weak short-challenge`, so Mallory
+logs in as M3 without x_M by guessing it:
+
+```bash
+python -m treasury.server --name server --weak short-challenge
+python -m treasury.mallory --attack A3 --weak short-challenge --runs 5
+```
+
+She succeeds in about 16 attempts on average. Without `--weak` the challenge is
+128 bits and she never gets in. Full four-step demo: `docs/A3_DEMO.md`.
+
 ## Project layout
 
 ```text
