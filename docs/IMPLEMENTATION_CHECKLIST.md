@@ -31,7 +31,7 @@
 - [ ] Signed spending request and unique vote number.
 - [ ] Encrypted yes/no ballot and ballot signature.
 - [ ] Aggregate ciphertext without exposing individual votes.
-- [ ] Threshold decryption of the aggregate and recovery of total yes votes.
+- [x] Threshold decryption of the aggregate and recovery of total yes votes.
 - [ ] Optional bonus A7: implement `--weak unsigned-ballots`.
 
 ## Evaluation and submission
