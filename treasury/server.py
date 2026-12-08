@@ -1,4 +1,3 @@
-
 """Treasury server: signed handshake (task 1.3), the encrypted channel (task 1.4),
 registration and login (tasks 1.6 - 1.8), signed requests with sequence-number
 replay protection (task 1.9), the founder's commitments (task 2.2), the
@@ -203,7 +202,8 @@ def handle(
         return vault_server.get_vault_reply(name, logger)  # task 2.4
 
     if kind == "ballot":
-        return ballot_box.add(message, name, public_key, logger, weak=weak)  # task 3.3
+        return ballot_box.add_checked(message, name, public_key, logger, weak=weak,
+                                      logged_in=pending.get("authenticated", False))  # task 3.3
 
     if kind == "get-tally":
         return ballot_box.tally_reply(message, name, logger)  # task 3.3 -> P3's 3.4

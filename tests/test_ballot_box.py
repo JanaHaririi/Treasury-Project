@@ -6,6 +6,7 @@ import unittest
 from treasury.ballot_box import BallotBox, make_ballot
 from treasury.config import G, P, Q
 from treasury.keys import generate_keypair
+from treasury.vote_manager import vote_manager
 
 LOG = logging.getLogger("test-ballots")
 LOG.addHandler(logging.NullHandler())
@@ -87,6 +88,37 @@ class BallotBoxTests(unittest.TestCase):
         self.assertTrue(reply["ok"])
         self.assertEqual(reply["count"], 1)
         self.assertFalse(self.box.tally_reply({"type": "get-tally", "vote": 9}, "M1", LOG)["ok"])
+
+
+class CheckedBallotTests(unittest.TestCase):
+    """What the server uses: login and open-vote checks before the ballot is stored."""
+
+    def setUp(self):
+        self.h = pow(G, 1 + secrets.randbelow(Q - 1), P)
+        self.key = generate_keypair()
+        self.box = BallotBox()
+        self.vote = vote_manager.open_vote("M1", {"amount": 10, "reason": "test"})
+
+    def ballot(self, vote):
+        c1, c2 = encrypt(1, self.h)
+        return make_ballot(self.key, "M2", vote, c1, c2)
+
+    def add(self, message, logged_in=True):
+        return self.box.add_checked(message, "M2", self.key.public_key(), LOG, logged_in=logged_in)
+
+    def test_open_vote_and_logged_in_accepted(self):
+        self.assertTrue(self.add(self.ballot(self.vote))["ok"])
+
+    def test_not_logged_in_refused(self):
+        self.assertFalse(self.add(self.ballot(self.vote), logged_in=False)["ok"])
+        self.assertEqual(self.box.tally(self.vote)[2], [])
+
+    def test_vote_never_opened_refused(self):
+        self.assertFalse(self.add(self.ballot(self.vote + 1000))["ok"])
+
+    def test_counted_vote_refused(self):
+        vote_manager.finalize_vote(self.vote, 3)
+        self.assertFalse(self.add(self.ballot(self.vote))["ok"])
 
 
 if __name__ == "__main__":

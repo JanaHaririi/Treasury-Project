@@ -7,7 +7,9 @@ sig is the member's ECDSA signature (its certificate key) on
     = ["ballot", GROUP, name, vote, c1, c2]  with c1, c2 as integers.
 P2's member code builds it with make_ballot(), so both sides use the same format.
 
-For every ballot the server:
+For every ballot the server (server.py calls add_checked):
+    0. checks the member is logged in on this connection, and the vote was opened
+       by a spending request (task 3.1) and is still open (not counted yet),
     1. checks c1 and c2 are group elements and the member's signature verifies,
     2. accepts only ONE ballot per member per vote (a second one is refused),
     3. multiplies all c1 into C1 and all c2 into C2, mod p.
@@ -18,6 +20,7 @@ import threading
 
 from .config import GROUP, P, is_group_element
 from .keys import sign, verify
+from .vote_manager import vote_manager
 from .voting import ballot_transcript
 
 
@@ -52,9 +55,31 @@ class BallotBox:
         self._lock = threading.Lock()
         self._ballots = {}      # vote number -> {member name: (c1, c2)}
 
+    def add_checked(self, message: dict, member_name: str, public_key, logger,
+                    weak: str | None = None, logged_in: bool = False) -> dict:
+        """What the server calls: login and open-vote checks first, then add()."""
+        if not logged_in:
+            logger.warning("ballot from %s REJECTED: member is not logged in", member_name)
+            return {"ok": False, "type": "ballot-result", "error": "log in first"}
+        vote = message.get("vote") if isinstance(message, dict) else None
+        if isinstance(vote, bool) or not isinstance(vote, int) or vote < 1:
+            logger.warning("ballot from %s REJECTED: bad vote number %r", member_name, vote)
+            return {"ok": False, "type": "ballot-result", "error": "bad vote number"}
+        state = vote_manager.get_vote(vote)
+        if state is None:
+            logger.warning("ballot from %s REJECTED: vote %d was never opened", member_name, vote)
+            return {"ok": False, "type": "ballot-result", "error": "no such vote"}
+        if state.get("status") != "open":
+            logger.warning("ballot from %s REJECTED: vote %d is already %s",
+                           member_name, vote, state.get("status"))
+            return {"ok": False, "type": "ballot-result", "error": "vote is closed"}
+        return self.add(message, member_name, public_key, logger, weak=weak)
+
     def add(self, message: dict, member_name: str, public_key, logger,
             weak: str | None = None) -> dict:
-        """Check and store one ballot. Returns the reply to send to the member."""
+        """Check and store one ballot (signature, one per member). Returns the reply.
+
+        The login and open-vote checks are in add_checked(), which the server uses."""
         try:
             vote = message["vote"]
             c1 = int(message["c1"], 16)
