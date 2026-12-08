@@ -1,5 +1,6 @@
 
-"""Task 2.3 and Task 2.5: verify a share, then open the vault."""
+"""Task 2.3 and Task 2.5: verify a share, then open the vault.
+Task 3.4: decrypt a vote's total the same way (decrypt_total)."""
 
 import json
 
@@ -173,4 +174,40 @@ def open_vault(send, recv, own_key, founder_pub, name: str, logger,
     reply = recv()
     logger.info("decryption share: server says %s", reply)
 
+    return bool(reply and reply.get("ok"))
+
+
+def decrypt_total(send, recv, founder_pub, name: str, vote: int, logger, weak=None) -> bool:
+    """Task 3.4: d_i = C1^(s_i) with the same proof as task 2.5, for the product (C1, C2) of a vote's ballots."""
+    i = member_index(name)
+
+    send({"type": "get-tally", "vote": vote})
+    tally = recv()
+    if not tally or not tally.get("ok"):
+        logger.error("no tally for vote %d: %s", vote, tally)
+        return False
+    C1 = int(tally["C1"], 16)
+    logger.info("tally of vote %d: %d ballot(s), C1=%s C2=%s",
+                vote, tally["count"], short(C1), tally["C2"][:8])
+
+    try:
+        commitments = fetch_commitments(send, recv, founder_pub, logger)
+    except ValueError as exc:
+        logger.error("cannot get the commitments: %s", exc)
+        return False
+    h_i = verification_key(commitments, i, P, Q)
+    share = load_share(name)
+
+    if weak == "no-proof":
+        message = {"d": pow(C1, share["share"], P)}
+        logger.warning("WEAK no-proof: sending d%d without a proof", i)
+    else:
+        message = make_decryption_share(share["share"], i, C1, h_i)
+        logger.info("decryption share for vote %d: d%d = C1^s%d = %s, proof T1=%s T2=%s z=%s",
+                    vote, i, i, short(message["d"]), short(message["T1"]),
+                    short(message["T2"]), short(message["z"]))
+    send({"type": "tally-share", "vote": vote, **{k: format(v, "x") for k, v in message.items()}})
+
+    reply = recv()
+    logger.info("decryption share for vote %d: server says %s", vote, reply)
     return bool(reply and reply.get("ok"))

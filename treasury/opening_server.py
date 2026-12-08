@@ -28,6 +28,29 @@ def member_index(name: str) -> int:
     return int(name[1:])
 
 
+def check_share(message: dict, name: str, i: int, c1: int, h_i: int, weak, logger) -> int | None:
+    """Task 2.6: return d_i if its proof is correct, else None. Logs the accept or reject.
+
+    Used for the vault (c1 from the vault) and for the vote total (c1 = C1, task 3.4).
+    With --weak no-proof every d_i is accepted without a proof (attack A5).
+    """
+    d = int(message["d"], 16)
+    if weak == "no-proof":
+        logger.warning("decryption share from %s: d%d=%s accepted WITHOUT a proof (WEAK no-proof)",
+                       name, i, short(d))
+        return d
+    T1, T2, z = int(message["T1"], 16), int(message["T2"], 16), int(message["z"], 16)
+    ok = verify_decryption_share(i, c1, h_i, d, T1, T2, z)
+    line = (f"decryption share from {name}: d{i}={short(d)} T1={short(T1)} T2={short(T2)} "
+            f"e={short(proof_hash(i, c1, h_i, d, T1, T2))} z={short(z)} h{i}={short(h_i)} "
+            f"g^z = T1*h{i}^e and c1^z = T2*d{i}^e:")
+    if not ok:
+        logger.warning("%s FAILED, %s rejected", line, name)
+        return None
+    logger.info("%s OK, accepted", line)
+    return d
+
+
 def handle_share(message: dict, name: str, pending: dict, t: int, weak, logger) -> dict:
     """A member's decryption share. Accept it only if its proof is correct (task 2.6)."""
     if not pending.get("authenticated"):
@@ -42,21 +65,9 @@ def handle_share(message: dict, name: str, pending: dict, t: int, weak, logger) 
     i = member_index(name)
     c1 = int(vault["c1"], 16)
     h_i = verification_key(commitments_from_hex(commitments_data["commitments"]), i, P, Q)
-    d = int(message["d"], 16)
-
-    if weak == "no-proof":
-        logger.warning("decryption share from %s: d%d=%s accepted WITHOUT a proof (WEAK no-proof)",
-                       name, i, short(d))
-    else:
-        T1, T2, z = int(message["T1"], 16), int(message["T2"], 16), int(message["z"], 16)
-        ok = verify_decryption_share(i, c1, h_i, d, T1, T2, z)
-        line = (f"decryption share from {name}: d{i}={short(d)} T1={short(T1)} T2={short(T2)} "
-                f"e={short(proof_hash(i, c1, h_i, d, T1, T2))} z={short(z)} h{i}={short(h_i)} "
-                f"g^z = T1*h{i}^e and c1^z = T2*d{i}^e:")
-        if not ok:
-            logger.warning("%s FAILED, %s rejected", line, name)
-            return {"ok": False, "type": "share-result", "error": "proof FAILED: decryption share rejected"}
-        logger.info("%s OK, accepted", line)
+    d = check_share(message, name, i, c1, h_i, weak, logger)
+    if d is None:
+        return {"ok": False, "type": "share-result", "error": "proof FAILED: decryption share rejected"}
 
     with _lock:
         accepted[i] = d

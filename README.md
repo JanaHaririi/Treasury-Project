@@ -80,6 +80,20 @@ python -m treasury.member --name M5 --open-vault
 The opened file is written to `runtime/data/server/opened/`.
 A5 (cheating M3, `--weak no-proof`): see `docs/A5_DEMO.md` for the four-step demo.
 
+## Decrypting the vote total (task 3.4)
+
+After the ballots of vote N are in, any t members send their decryption share of C1,
+with the same proof as for the vault:
+
+```bash
+python -m treasury.member --name M1 --decrypt-vote 1
+python -m treasury.member --name M3 --decrypt-vote 1
+python -m treasury.member --name M5 --decrypt-vote 1
+```
+
+The server checks each proof, combines the t shares into g^T, finds T by trying
+0, 1, ..., number of ballots, and logs whether the request passed (T >= 3).
+
 ## Project layout
 
 ```text

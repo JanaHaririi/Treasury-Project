@@ -4,6 +4,7 @@ login and signed requests, and opening the vault (task 2.5).
 
 Open the vault: python -m treasury.member --name M1 --open-vault
 A5 demo:        python -m treasury.member --name M3 --open-vault --cheat
+Vote total:     python -m treasury.member --name M1 --decrypt-vote 1   (task 3.4)
 """
 
 import socket
@@ -213,6 +214,13 @@ def main() -> None:
     )
 
     parser.add_argument(
+        "--decrypt-vote",
+        type=int,
+        metavar="N",
+        help="task 3.4: after login, send my decryption share for the total of vote N"
+    )
+
+    parser.add_argument(
         "--cheat",
         action="store_true",
         help="attack A5: send d_i * g instead of d_i (use with --open-vault)"
@@ -320,6 +328,13 @@ def main() -> None:
                 from .member_opening import open_vault
                 if not open_vault(send, recv, own_key, founder_pub, args.name, logger,
                                   weak=args.weak, cheat=args.cheat):
+                    raise SystemExit(1)
+
+            # Task 3.4: decrypt a vote's total.
+            elif args.decrypt_vote is not None:
+                from .member_opening import decrypt_total
+                if not decrypt_total(send, recv, founder_pub, args.name, args.decrypt_vote,
+                                     logger, weak=args.weak):
                     raise SystemExit(1)
 
             # Task 1.9: send a signed request after login.

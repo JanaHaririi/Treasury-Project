@@ -3,7 +3,7 @@
 registration and login (tasks 1.6 - 1.8), signed requests with sequence-number
 replay protection (task 1.9), the founder's commitments (task 2.2), the
 vault (task 2.4), opening it with checked decryption shares (tasks 2.5 - 2.7),
-and ballot collection for the spending vote (task 3.3).
+ballot collection for the spending vote (task 3.3) and decrypting its total (task 3.4).
 
 Run:  python -m treasury.server --name server
 Weak: python -m treasury.server --name server --weak unsigned-handshake
@@ -30,6 +30,7 @@ from . import commitments_server
 from . import vault_server
 from . import opening_server
 from .ballot_box import ballot_box
+from . import tally_server
 from .requests import verify_request
 
 
@@ -185,6 +186,11 @@ def handle(
             return opening_server.handle_share(
                 message, name, pending, t, weak, logger
             )  # task 2.6
+
+        if kind == "tally-share":
+            return tally_server.handle_tally_share(
+                message, name, pending, t, weak, logger
+            )  # task 3.4
 
     except (KeyError, TypeError, ValueError):
         logger.warning("%s from %s: bad message, rejected", kind, name)
