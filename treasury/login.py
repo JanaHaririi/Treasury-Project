@@ -57,9 +57,13 @@ def make_R() -> tuple[int, int]:
     return k, pow(G, k, P)
 
 
-def make_challenge() -> int:
-    """Server: random 128-bit e."""
-    return secrets.randbits(128)
+CHALLENGE_BITS = 128
+SHORT_CHALLENGE_BITS = 4   # attack A3 (--weak short-challenge): guessable in ~16 tries
+
+
+def make_challenge(short: bool = False) -> int:
+    """Server: random e. 128 bits normally; only 4 bits under --weak short-challenge (attack A3)."""
+    return secrets.randbits(SHORT_CHALLENGE_BITS if short else CHALLENGE_BITS)
 
 
 def make_z(k: int, x_M: int, e: int) -> int:

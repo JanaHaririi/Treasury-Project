@@ -67,7 +67,7 @@ def handle(
             return register(name, int(message["X_M"], 16), logger)
 
         if kind == "login":
-            return login_start(name, int(message["R"], 16), pending, logger)
+            return login_start(name, int(message["R"], 16), pending, logger, weak)
 
         if kind == "login-z":
             return login_finish(name, int(message["z"], 16), pending, logger)
@@ -261,16 +261,22 @@ def register(name: str, X_M: int, logger) -> dict:
     return {"ok": True, "type": "registered"}
 
 
-def login_start(name: str, R: int, pending: dict, logger) -> dict:
-    """Task 1.7, step 2: reply with a random 128-bit challenge e."""
+def login_start(name: str, R: int, pending: dict, logger, weak=None) -> dict:
+    """Task 1.7, step 2: reply with a random challenge e (4-bit under --weak short-challenge, attack A3)."""
     if name not in registered:
         return {"ok": False, "error": "register first"}
 
     pending["authenticated"] = False
 
-    e = login.make_challenge()
+    short_challenge = weak == "short-challenge"
+    e = login.make_challenge(short=short_challenge)
     pending["R"], pending["e"] = R, e
 
+    if short_challenge:
+        logger.warning(
+            "login %s: WEAK short-challenge, e has only %d bits: e=%x",
+            name, login.SHORT_CHALLENGE_BITS, e
+        )
     logger.info(
         "login %s: received R=%s, sent challenge e=%s",
         name,
@@ -619,6 +625,12 @@ def main() -> None:
         logger.warning(
             "WEAK no-proof: decryption shares are accepted without checking a proof "
             "(attack A5 only)"
+        )
+
+    if args.weak == "short-challenge":
+        logger.warning(
+            "WEAK short-challenge: the interactive login uses a %d-bit challenge "
+            "(attack A3 only)", login.SHORT_CHALLENGE_BITS
         )
 
     if args.weak == "unsigned-ballots":
