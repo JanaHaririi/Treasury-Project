@@ -16,7 +16,7 @@
 - [x] Non-interactive login with a fresh N, accepted once.
 - [ ] Signed requests with strictly increasing sequence numbers.
 - [ ] Mandatory A1: implement `--weak unsigned-handshake`; demonstrate the MITM proxy and secure rejection.
-- [ ] Optional: choose from A2, A3, A4. Non-interactive login is only needed for A4.
+- [x] Bonus A3 (short-challenge): 4-bit login challenge guessed without x_M; 128-bit stops it.
 
 ## Milestone 2 — treasury key
 - [ ] General Shamir sharing for configurable `t` and `n`.

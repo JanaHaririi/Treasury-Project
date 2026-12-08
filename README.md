@@ -307,9 +307,26 @@ Run steps 1 to 3 above in one server run. `runtime/logs/server.log` shows only c
 
 ## Bonus attack (F1)
 
-> **To be completed with task F1.** The team's bonus is A3 (short login challenge, `--weak short-challenge`). Add the exact commands and the four steps here once it is implemented.
+The bonus is **A3, short login challenge**. Under `--weak short-challenge` the server's
+interactive-login challenge (task 1.7) is only 4 bits, so Mallory logs in as M3 without the
+login secret `x_M` by guessing it:
 
-Planned demo: with a 4-bit challenge, Mallory logs in as M3 without `x_M` by guessing `e'`, picking a random `z` and sending `R = g^z * X_M^(-e')`. She succeeds whenever the server's challenge equals her guess; report the number of attempts over several runs. Secure version: a 128-bit challenge cannot be guessed.
+```bash
+python -m treasury.server --name server --weak short-challenge
+python -m treasury.mallory --attack A3 --weak short-challenge --runs 5
+```
+
+She commits `R = g^z * X_M^(-e')` for a guess `e'` and a random `z`; when the server's `e`
+equals `e'` the check `g^z = R * X_M^e` passes with no `x_M`. One guess in sixteen hits, so
+she succeeds in about 16 attempts on average. Without `--weak` the challenge is 128 bits and
+she never gets in:
+
+```bash
+python -m treasury.server --name server
+python -m treasury.mallory --attack A3 --weak short-challenge --runs 1
+```
+
+Full four-step demo with logs: `docs/A3_DEMO.md`.
 
 ---
 
