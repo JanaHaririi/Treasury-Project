@@ -158,8 +158,15 @@ def noninteractive_login(
 
 def send_signed_request(send, recv, private_key, name: str, logger) -> bool:
     """Task 1.9: sign and send a request after successful login."""
+    # Imported here (not at module top) to avoid an import cycle:
+    # member_opening -> member_commitments -> member.
+    from .member_opening import next_seq
 
-    seq = 1
+    # Task 1.9: a strictly increasing sequence number, persisted in seq.json and
+    # shared with the member's other signed requests, so a request is never
+    # replayable. (It used to be hard-coded to 1, which the server would reject
+    # on the second request.)
+    seq = next_seq(name)
     op = "spend"
     body = {
         "amount": 50,

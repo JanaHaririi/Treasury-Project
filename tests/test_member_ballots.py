@@ -259,5 +259,57 @@ class CastBallotTests(unittest.TestCase):
         self.assertEqual((reply["total"], reply["passed"]), (4, True))
 
 
+    # --- Fix 3.3: ballots need a login and an open vote; Fix 1.9: increasing seq ---
+
+    def connect_no_login(self, name):
+        """Handshake + encrypted channel, but WITHOUT registering or logging in."""
+        member_sock, server_sock = socket.socketpair()
+        identity = (self.server_key, self.server_cert, self.founder.public_key())
+        args = argparse.Namespace(weak=None, n=self.n, t=self.t)
+        thread = threading.Thread(target=server_program.serve_connection,
+                                  args=(server_sock, "test", identity, args, self.server_log))
+        thread.start()
+        self.addCleanup(thread.join, 5)
+        self.addCleanup(member_sock.close)
+        result = member_handshake(lambda v: send_json(member_sock, v), lambda: recv_json(member_sock),
+                                  name, self.keys[name], self.certs[name], self.founder.public_key())
+        channel = open_channel(result, "member", lambda d: send_frame(member_sock, d),
+                               lambda: recv_frame(member_sock))
+        return channel.send, channel.recv
+
+    def test_ballot_without_login_is_refused(self):
+        send, recv = self.connect_no_login("M1")
+        send(make_ballot(self.keys["M1"], "M1", self.vote, pow(G, 2, P), pow(G, 3, P)))
+        reply = recv()
+        self.assertFalse(reply["ok"])
+        self.assertEqual(reply.get("error"), "log in first")
+        self.assertEqual(ballot_box.tally(self.vote)[2], [])
+
+    def test_ballot_for_an_unopened_vote_is_refused(self):
+        # vote number 999999 was never opened
+        self.assertFalse(self.cast("M1", 1, vote=999999))
+        self.assertEqual(ballot_box.tally(999999)[2], [])
+
+    def test_ballot_for_a_closed_vote_is_refused(self):
+        vote_manager.finalize_vote(self.vote, 3)   # close the vote
+        self.assertFalse(self.cast("M1", 1))
+        self.assertEqual(ballot_box.tally(self.vote)[2], [])
+
+    def test_two_signed_requests_use_increasing_seq(self):
+        # Fix 1.9: the second signed request must use a higher seq than the first.
+        # When seq was hard-coded to 1, the server rejected the second request.
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from treasury import keys, member as member_program
+        send, recv = self.connect("M1")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(keys, "DATA_DIR", Path(tmp)):
+            (Path(tmp) / "M1").mkdir()
+            ok1 = member_program.send_signed_request(send, recv, self.keys["M1"], "M1", self.member_log)
+            ok2 = member_program.send_signed_request(send, recv, self.keys["M1"], "M1", self.member_log)
+        self.assertTrue(ok1)
+        self.assertTrue(ok2)
+
+
 if __name__ == "__main__":
     unittest.main()

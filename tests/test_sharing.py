@@ -1,4 +1,3 @@
-
 """Tests for Shamir sharing, polynomial commitments, and share verification."""
 import itertools
 import secrets
@@ -128,6 +127,53 @@ class SharingTests(unittest.TestCase):
         self.assertFalse(
             verify_share(share, 1, tampered_commitments, P, Q, G)
         )
+
+
+class SecretErasureTests(unittest.TestCase):
+    """Task 2.8: the secret s (and the a_j) are written to no file.
+
+    This reproduces exactly what the founder writes to disk - the member share
+    files and the signed commitments - into a throwaway data dir, then scans every
+    written file and checks that s and the coefficients a_j appear in none of them.
+    The shares s_i = f(i) and the commitments g^s are public and may appear; s itself
+    must not.
+    """
+
+    def test_secret_s_and_coefficients_are_written_to_no_file(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from treasury import founder_shares, keys
+        from treasury.founder_shares import save_share
+        from treasury.commitments import make_commitments
+        from treasury.signed_commitments import save_signed_commitments, sign_commitments
+        from treasury.keys import generate_keypair
+
+        t, n = 3, 5
+        s = 1 + secrets.randbelow(Q - 1)
+        coefficients, shares = make_shares(s, t, n, Q)   # coefficients[0] == s
+
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(founder_shares, "DATA_DIR", Path(tmp)), \
+                mock.patch.object(keys, "DATA_DIR", Path(tmp)):
+            for i, name in enumerate([f"M{j}" for j in range(1, n + 1)], start=1):
+                save_share(name, i, shares[i - 1], t, n)
+            commitments = make_commitments(coefficients, P, G)
+            save_signed_commitments(sign_commitments(generate_keypair(), commitments, t, n))
+
+            blobs = [p.read_text(encoding="utf-8", errors="ignore")
+                     for p in Path(tmp).rglob("*") if p.is_file()]
+
+        self.assertTrue(blobs, "the founder wrote no files to scan")
+        # sanity: a real share IS on disk, so we know we are scanning the right files
+        self.assertTrue(any(format(shares[0], "x") in blob for blob in blobs))
+        # s and every secret coefficient a_j must appear in no file, in hex or decimal
+        secret_forms = [format(s, "x"), str(s)]
+        for a in coefficients[1:]:
+            secret_forms += [format(a, "x"), str(a)]
+        for form in secret_forms:
+            for blob in blobs:
+                self.assertNotIn(form, blob)
 
 
 if __name__ == "__main__":
