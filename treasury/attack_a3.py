@@ -53,12 +53,43 @@ def one_attempt(send, recv, X_M: int, guessed_e: int) -> tuple[bool, int]:
 def brute_force(send, recv, X_M: int, max_attempts: int, logger=None) -> tuple[bool, int]:
     """Guess the challenge until the login is accepted or max_attempts is reached.
 
+    All attempts share one channel. Used by the unit tests to check the forge math.
+    The live attack uses brute_force_per_connection instead, so that Wireshark shows
+    one TCP connection per attempt.
+
     Returns (succeeded, attempts). Works against any challenge size; it only wins
     quickly when the challenge is small (attack A3).
     """
     for attempt in range(1, max_attempts + 1):
         guessed_e = secrets.randbits(SHORT_CHALLENGE_BITS)   # Mallory bets the server uses 4 bits
         accepted, real_e = one_attempt(send, recv, X_M, guessed_e)
+        if accepted:
+            if logger:
+                logger.warning("A3: logged in as M3 WITHOUT x_M on attempt %d "
+                               "(guess e'=%x matched the server's e=%x)", attempt, guessed_e, real_e)
+            return True, attempt
+    if logger:
+        logger.info("A3: no success in %d attempts (challenge too large to guess)", max_attempts)
+    return False, max_attempts
+
+
+def brute_force_per_connection(connect, X_M: int, max_attempts: int, logger=None) -> tuple[bool, int]:
+    """Guess the challenge with a FRESH connection for every attempt.
+
+    `connect()` opens a new handshake + encrypted channel, registers the public
+    X_M, and returns (send, recv, close). One login attempt is made per connection,
+    then it is closed, so the number of TCP connections on the wire matches the
+    number of attempts in this log (what capture 4_A3_short_challenge points at).
+
+    Returns (succeeded, attempts).
+    """
+    for attempt in range(1, max_attempts + 1):
+        guessed_e = secrets.randbits(SHORT_CHALLENGE_BITS)   # Mallory bets the server uses 4 bits
+        send, recv, close = connect()
+        try:
+            accepted, real_e = one_attempt(send, recv, X_M, guessed_e)
+        finally:
+            close()
         if accepted:
             if logger:
                 logger.warning("A3: logged in as M3 WITHOUT x_M on attempt %d "

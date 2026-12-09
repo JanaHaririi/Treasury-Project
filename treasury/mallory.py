@@ -1,4 +1,3 @@
-
 """Attack harness entry point.
 
 Mandatory: A1 and A5 demonstrations.
@@ -291,8 +290,11 @@ DEFAULT_A3_RUNS = 5
 A3_MAX_ATTEMPTS = 300        # ~16 expected for a 4-bit challenge; a 128-bit one never succeeds
 
 
-def connect_as(name, host, port, log):
-    """Open the signed handshake and the encrypted channel as a member. Returns (sock, channel).
+def connect_as(name, host, port, X_M, log):
+    """Open one fresh handshake + encrypted channel as a member and register X_M.
+
+    Returns (send, recv, close): one login attempt is made per call, then closed,
+    so there is exactly one TCP connection per attempt on the wire.
 
     Mallory has M3's transport certificate and key (she can reach the server as M3);
     what she lacks is the login secret x_M. A3 attacks that login, not the channel.
@@ -304,15 +306,19 @@ def connect_as(name, host, port, log):
                               name, own_key, own_cert, founder_pub, log=log)
     channel = open_channel(result, "member", lambda d: send_frame(sock, d),
                            lambda: recv_frame(sock), log=log)
-    return sock, channel
+    # Registration takes no proof of knowing x_M, so Mallory registers the public
+    # X_M on this connection. The server keeps the first X_M, so later connections
+    # are simply told it is already registered.
+    channel.send({"type": "register", "X_M": format(X_M, "x")})
+    channel.recv()
+    return channel.send, channel.recv, sock.close
 
 
 def public_login_key(name):
-    """M3's PUBLIC login key X_M = g^x_M. x_M is read only to produce the public value here;
-    the attack itself (attack_a3) uses X_M alone and never x_M."""
-    x_M, X_M = login.load_or_create_login_secret(name)
-    del x_M
-    return X_M
+    """M3's PUBLIC login key X_M = g^x_M, read from the public folder only.
+
+    Mallory never opens the member's own folder and never reads x_M."""
+    return login.load_public_login_key(name)
 
 
 def run_a3(args, log):
@@ -320,26 +326,27 @@ def run_a3(args, log):
         raise ValueError("A3 requires --weak short-challenge")
 
     target = "M3"
-    X_M = public_login_key(target)
+    try:
+        X_M = public_login_key(target)
+    except FileNotFoundError as exc:
+        log.error("A3: %s", exc)
+        return []
+
     log.info("A3: attacking %s's interactive login; using only the public X_M=%s (never x_M)",
              target, format(X_M, "x")[:8])
     log.info("A3: Mallory bets the 4-bit challenge: R = g^z * X_M^(-e'), wins when e == e'")
+    log.info("A3: one fresh connection per attempt (so the capture's connection count matches this log)")
+
+    def connect():
+        return connect_as(target, args.host, args.server_port, X_M, log)
 
     counts = []
     for run in range(1, args.runs + 1):
-        sock, channel = connect_as(target, args.host, args.server_port, log)
-        try:
-            # Registration takes no proof of knowing x_M, so Mallory registers the public X_M
-            # herself if the server has not seen it yet.
-            channel.send({"type": "register", "X_M": format(X_M, "x")})
-            channel.recv()
-            ok, attempts = attack_a3.brute_force(channel.send, channel.recv, X_M,
-                                                 A3_MAX_ATTEMPTS, logger=log)
-        finally:
-            sock.close()
+        ok, attempts = attack_a3.brute_force_per_connection(connect, X_M,
+                                                            A3_MAX_ATTEMPTS, logger=log)
         counts.append(attempts if ok else None)
-        log.info("A3 run %d: %s after %d attempt(s)", run,
-                 "logged in WITHOUT x_M" if ok else "gave up", attempts)
+        log.info("A3 run %d: %s after %d attempt(s) (= %d connection(s))", run,
+                 "logged in WITHOUT x_M" if ok else "gave up", attempts, attempts)
 
     wins = [c for c in counts if c is not None]
     if wins:

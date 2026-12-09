@@ -27,14 +27,23 @@ When the server's real e equals e', the honest check passes with no x_M:
 g^z == R * X_M^e = g^z * X_M^(-e') * X_M^e = g^z * X_M^(e-e')   ( = g^z iff e == e' )
 ```
 
-Mallory uses only M3's public login key X_M; she never uses the secret x_M.
+Mallory uses only M3's public login key X_M; she never uses the secret x_M. She reads
+X_M from the public file `runtime/data/public/M3.login.json`, written when M3 registers;
+she never opens `runtime/data/M3/`, which holds x_M.
 
 ## Step 2 · Run with `--weak short-challenge`
 
+M3 registers once first, which publishes its public X_M. Then Mallory attacks, opening
+one fresh connection per attempt:
+
 ```bash
 python -m treasury.server --name server --weak short-challenge
+python -m treasury.member --name M3          # M3 logs in once; publishes public X_M
 python -m treasury.mallory --attack A3 --weak short-challenge --runs 5
 ```
+
+The attempt count in Mallory's log equals the number of TCP connections, which is what
+capture `4_A3_short_challenge` points at.
 
 ## Step 3 · The damage
 
@@ -57,6 +66,7 @@ sixteen guesses hits the server's challenge.
 
 ```bash
 python -m treasury.server --name server
+python -m treasury.member --name M3
 python -m treasury.mallory --attack A3 --weak short-challenge --runs 1
 ```
 

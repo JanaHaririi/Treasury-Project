@@ -55,6 +55,11 @@ def register(send, recv, name: str, logger) -> tuple[int, int]:
     """Task 1.6: send X_M = g^x_M."""
     x_M, X_M = login.load_or_create_login_secret(name)
 
+    # X_M is public; publish it next to the other public values so that programs
+    # which may know a member's public key (including the A3 attacker) can read it
+    # without ever touching the private x_M.
+    login.publish_login_key(name, X_M)
+
     send({"type": "register", "X_M": format(X_M, "x")})
     reply = recv()
 
