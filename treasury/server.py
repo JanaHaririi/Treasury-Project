@@ -1,4 +1,3 @@
-
 """Treasury server: signed handshake (task 1.3), the encrypted channel (task 1.4),
 registration and login (tasks 1.6 - 1.8), signed requests with sequence-number
 replay protection (task 1.9), the founder's commitments (task 2.2), the
@@ -203,6 +202,20 @@ def handle(
         return vault_server.get_vault_reply(name, logger)  # task 2.4
 
     if kind == "ballot":
+        # Task 3.3: a ballot is accepted only from a logged-in member (the same
+        # check the vault opening and the tally share make) and only for a vote
+        # that exists and is still open.
+        if not pending.get("authenticated"):
+            logger.warning("ballot from %s REJECTED: not logged in", name)
+            return {"ok": False, "type": "ballot-result", "error": "log in first"}
+
+        vote = message.get("vote") if isinstance(message, dict) else None
+        open_vote = (vote_manager.get_vote(vote)
+                     if isinstance(vote, int) and not isinstance(vote, bool) else None)
+        if open_vote is None or open_vote.get("status") != "open":
+            logger.warning("ballot from %s REJECTED: vote %r is not open", name, vote)
+            return {"ok": False, "type": "ballot-result", "error": "vote is not open"}
+
         return ballot_box.add(message, name, public_key, logger, weak=weak)  # task 3.3
 
     if kind == "get-tally":
