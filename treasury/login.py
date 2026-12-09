@@ -21,7 +21,7 @@ import secrets
 
 from .config import G, P, Q, is_group_element
 from .encoding import H
-from .keys import private_key_file
+from .keys import private_key_file, public_dir
 
 
 # ---------- 1.6 Registration ----------
@@ -47,6 +47,41 @@ def load_or_create_login_secret(name: str) -> tuple[int, int]:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"x_M": format(x_M, "x")}))
     return x_M, X_M
+
+
+# ---------- 1.6 Public login key X_M ----------
+#
+# X_M = g^x_M is public by definition. It is published next to the other public
+# values (public/<name>.pub, public/<name>.cert.json) so that anyone who is
+# allowed to know a member's public key can read X_M without ever touching the
+# private x_M in that member's own folder. Attack A3 relies on this: Mallory
+# reads only the public X_M here, never login_secret.json.
+
+def public_login_key_file(name: str):
+    """runtime/data/public/<name>.login.json, holding only the public X_M."""
+    return public_dir() / f"{name}.login.json"
+
+
+def publish_login_key(name: str, X_M: int) -> None:
+    """Write the public X_M to the shared public folder. Only the public value is stored."""
+    path = public_login_key_file(name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"name": name, "X_M": format(X_M, "x")}))
+
+
+def load_public_login_key(name: str) -> int:
+    """Read a member's public X_M from the public folder.
+
+    Raises FileNotFoundError if it has not been published yet (the member must
+    have registered at least once).
+    """
+    path = public_login_key_file(name)
+    if not path.exists():
+        raise FileNotFoundError(
+            f"{path} not found: run `python -m treasury.member --name {name}` "
+            f"once so its public login key X_M is published"
+        )
+    return int(json.loads(path.read_text())["X_M"], 16)
 
 
 # ---------- 1.7 Interactive login ----------

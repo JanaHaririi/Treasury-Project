@@ -309,20 +309,28 @@ Run steps 1 to 3 above in one server run. `runtime/logs/server.log` shows only c
 
 The bonus is **A3, short login challenge**. Under `--weak short-challenge` the server's
 interactive-login challenge (task 1.7) is only 4 bits, so Mallory logs in as M3 without the
-login secret `x_M` by guessing it:
+login secret `x_M` by guessing it.
+
+M3 registers once as a normal member first. That publishes its **public** login key
+`X_M` to `runtime/data/public/M3.login.json`; Mallory reads only that file and never
+touches `x_M`:
 
 ```bash
 python -m treasury.server --name server --weak short-challenge
+python -m treasury.member --name M3          # M3 logs in once; publishes public X_M
 python -m treasury.mallory --attack A3 --weak short-challenge --runs 5
 ```
 
 She commits `R = g^z * X_M^(-e')` for a guess `e'` and a random `z`; when the server's `e`
 equals `e'` the check `g^z = R * X_M^e` passes with no `x_M`. One guess in sixteen hits, so
-she succeeds in about 16 attempts on average. Without `--weak` the challenge is 128 bits and
+she succeeds in about 16 attempts on average. Mallory opens **one fresh connection per
+attempt**, so the number of TCP connections matches the attempt count in her log (what
+capture `4_A3_short_challenge` points at). Without `--weak` the challenge is 128 bits and
 she never gets in:
 
 ```bash
 python -m treasury.server --name server
+python -m treasury.member --name M3
 python -m treasury.mallory --attack A3 --weak short-challenge --runs 1
 ```
 
@@ -350,7 +358,7 @@ Copy-Item runtime\logs\*.log captures\<name>\
 | `2_secure` | `python -m treasury.server --name server`<br>`python -m treasury.member --name M1` | after the handshake, only encrypted frames |
 | `3_A1_mitm` | `python -m treasury.server --name server --weak unsigned-handshake`<br>`python -m treasury.mallory --attack A1 --weak unsigned-handshake`<br>`python -m treasury.member --name M1 --port 6000 --weak unsigned-handshake` | two separate handshakes through Mallory on port 6000 |
 | `6_replayed_frame` | `python -m treasury.server --name server`<br>`python -m treasury.mallory --attack replay-frame`<br>`python -m treasury.member --name M1 --port 6000` | the same frame sent twice, then the server closing |
-| `4_A3_short_challenge` | after F1 is done | Mallory's login attempts |
+| `4_A3_short_challenge` | `python -m treasury.server --name server --weak short-challenge`<br>`python -m treasury.member --name M3`<br>`python -m treasury.mallory --attack A3 --weak short-challenge --runs 5` | one TCP connection per login attempt; their number matches Mallory's log |
 
 `.gitignore` excludes `*.pcapng` and `*.log`, so the captures are not committed: add the `captures/` folder to the submission yourself.
 
@@ -378,7 +386,7 @@ With no `--weak` option every program runs the secure version.
 |---|---|---|---|
 | A1 unsigned handshake (mandatory) | `unsigned-handshake` | server, Mallory, member | done |
 | A2 reused signing nonce | `fixed-nonce` | - | not done (optional) |
-| A3 short login challenge | `short-challenge` | - | bonus, task F1 |
+| A3 short login challenge | `short-challenge` | server, Mallory, member | bonus, done |
 | A4 replayed non-interactive login | `no-nonce` | - | not done (optional) |
 | A5 missing decryption proof (mandatory) | `no-proof` | server, member (`--cheat` for M3) | done |
 | A6 missing share check | `no-share-check` | - | not done (optional) |
