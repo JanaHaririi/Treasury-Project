@@ -1,0 +1,43 @@
+server   20:58:10  starting: group 10005950-13001484-13003584-13004912, t=3, n=5, weak=no-encryption
+server   20:58:10  WEAK no-encryption: frames after the handshake are NOT encrypted (capture 1_plain only)
+server   20:58:10  listening on 127.0.0.1:5050
+server   20:59:03  connection from ('127.0.0.1', 60477): starting handshake
+server   20:59:03  certificate M1: founder signature OK (sig=30460221)
+server   20:59:03  certificate M1: group OK (10005950-13001484-13003584-13004912)
+server   20:59:03  certificate M1: name OK (expected M1)
+server   20:59:03  certificate M1: expiry OK (expires 2026-12-31, today 2026-12-09)
+server   20:59:03  certificate M1: ACCEPTED
+server   20:59:03  handshake step 1 from M1: certificate OK, X=04b34e1d
+server   20:59:03  handshake step 2 to M1: sent Y=04f9049e, server signature sig=30460221
+server   20:59:03  handshake step 3 from M1: member signature OK (sig=30460221)
+server   20:59:03  handshake with M1 complete: X=04b34e1d Y=04f9049e
+server   20:59:03  WEAK no-encryption: handshake with M1 done, y erased, NO session keys: every frame from now on is sent in clear
+server   20:59:03  WEAK no-encryption: received PLAIN frame #0 from M1
+server   20:59:03  message from M1: {'X_M': '807b0f3eccac15b48af7a2fd2c54dedf509f886501833e0aaa8ef334194a6c0ab417122d31d86eaaa9f208c86bcc7c66bb4a48d39ed63ba341d3524842f0b1683bf17d1bf2ff4abb9ceb44e3cdeda8af14d5d0e1b5e00acdd39ddf43cccaef3878c721f6eed8a5d8857206d38ea5015633342ab5f1a52d37b09ac4e35d2a2c522498259e0d74d8a95ca77dc2861ba0b1e852840f7f48e4fc284612788f47a9c61703690df81d7faf7d44fbbc83e4f2d410903ff8248d1b0dcc06b06192f95b42628c2e7fb23145134507a55f3bc351cff0987e75978fc85dea32ad719d0d28de2dd11a48dfab4cbaceb2bac5d3ae7f256bf6d50ecc5f3c7f348d6901eb82f4d1', 'type': 'register'}
+server   20:59:03  register M1: X_M=807b0f3e 1 < X_M < p and X_M^q = 1: OK
+server   20:59:03  register M1: X_M=807b0f3e stored
+server   20:59:03  WEAK no-encryption: sent PLAIN frame #0 to M1 (31 bytes, readable in Wireshark)
+server   20:59:03  WEAK no-encryption: received PLAIN frame #1 from M1
+server   20:59:03  message from M1: {'R': '2fcf565b9a2751cb28a1bb6d4056a5037415c15a61eff144c6cd50e2ddd794a97c20c5d1066470936d76776998ab1cb04210c4a3db1899268c4869a6e737744db4b800ac9e734ba1204c63353a9214c177e836d3a1c7a46705b8756cdb23ec05d15e70b48e2eff91f5a22f24b2ce427ae1e7a72bda1ea895b9d38c8136b7ba3008f871798c0c9db41857c7acd233ac435c474049a0baee9f53629ad1e100019db6d29fd7dbed8aa5058c9389334831dff173a54216d8d4de48a9b85b6b797eb5b6c4ecdae8246d68876a240ca55faee909ef32e0af749794c2fe51629994f2a77186b5e9dd50f2604c5cca00c372426c4a3328ae6fa800a6c05f9e5856b72673', 'type': 'login'}
+server   20:59:03  login M1: received R=2fcf565b, sent challenge e=2587b22a
+server   20:59:03  WEAK no-encryption: sent PLAIN frame #1 to M1 (59 bytes, readable in Wireshark)
+server   20:59:03  WEAK no-encryption: received PLAIN frame #2 from M1
+server   20:59:03  message from M1: {'type': 'login-z', 'z': '39944e530171ae88f01c897888cee3e2e72891b570e72e075bd071e24a40bb4bc9df7363077e30fe8423fbfe393fd41011691e9d96c2777751f3251806bd9f0dcb08be741e926cd64c4fb6748b8f99c6b4f5e6efc5d86901f24e13d4d5e0f0405d9b80d3cce16613c36574c757e459aba6c447d022bff2c743b3d6f4e5f9a0bc9d2b9bfa1f42bc56e414331545677b8a021596751150d49fa6a90a9509b531309e54a1c71cf3ffdf54a887aae84ff17300816b98ae80257fe52b16f049f9fa380aa684ad7e49c691d4a6810363fb5c14d657d92d2cb111233bc98a3030eefd13ef7a5d62d821dfc2ec6faa7922bcde151520472e897a04da7756625d7f5d9d43'}
+server   20:59:03  login M1: R=2fcf565b e=2587b22a z=39944e53 g^z = R*X^e: OK
+server   20:59:03  WEAK no-encryption: sent PLAIN frame #2 to M1 (33 bytes, readable in Wireshark)
+server   20:59:03  WEAK no-encryption: received PLAIN frame #3 from M1
+server   20:59:03  message from M1: {'type': 'nonce-request'}
+server   20:59:03  login M1: sent fresh N=6451aa70
+server   20:59:03  WEAK no-encryption: sent PLAIN frame #3 to M1 (55 bytes, readable in Wireshark)
+server   20:59:03  WEAK no-encryption: received PLAIN frame #4 from M1
+server   20:59:03  message from M1: {'R': 'bb2045a0146e722f63e4f547ea27106823312e066310103be3dbf2be46daee8cde1cd3f33617124fdd85aa3051e0abed487a30490ebc3de1ce505d715dad1afd64b43591626683bd701f8343677ea5361524f13b343b3867858401bbeee36701a36f09e900d52556f3b3217d44090f5b2a72480125675b9b9dc4a231ad8384f1eba1cdb56050f889f3f017e84a00ce6ade2b3353cc0d80ea175e27561fcd6d77c239f85f66f90815f58d736e21dc1568bda1d43b5c2b760bee49f1e6f630ead1a0fa097db878974596485cfd5d38666eee6aca188fa5ee2c3e01d9b4eed8de8ceda0c84e049171b287a528266b49f1146be1c1c2ebf92154f0c301463a778ff', 'type': 'login-ni', 'z': '7074e51c331ed1d3dc6a07adcd44c4f062d63194c2ea325a9a658ea73f1f07109bd86a1a4009ffb4611f5697edf899e1be42db3a04e26b68328390699cbf98be0bfc09feef4f58c1bcb09664067975965b994500a16c22462e7aa99e538f5f8cf860b9842b54af1ebca2819926a040b78f1cc536265b107d3957db10fa233170fff3e843c880ca25edb2506657988c57e6e634ab988dd34b7dc6ac272f3eb6e1727592d0708388029a0a7655eb4e36b9d71b5bdfa92729d5a07f269d565dec31dfb0380c3503e856f00ec14441db14531d6414d3c55702d28006164a3a0b9735a4cb20beb3b2476eb57b712fd80a1bcd371feacf11cb8b766f95e14d6fc0e38d'}
+server   20:59:03  login M1 (non-interactive): N=6451aa70 R=bb2045a0 e=56265c47 z=7074e51c e=H(login,name,X_M,R,N), g^z = R*X^e: OK
+server   20:59:03  WEAK no-encryption: sent PLAIN frame #4 to M1 (33 bytes, readable in Wireshark)
+server   20:59:03  WEAK no-encryption: received PLAIN frame #5 from M1
+server   20:59:03  message from M1: {'request': {'body': {'amount': 50, 'reason': 'pizza'}, 'op': 'spend', 'seq': 2, 'sig': '3045022100ef65fec71512d53d78c665d089c8ddbd8dc4316c8007e8c05bc4db719bca153b022036018f051159b3b675ab8b23f5c2109b6c2b2862b818be409e7323a574ce4b36'}, 'type': 'request'}
+server   20:59:03  signed request accepted: member=M1 seq=2 op=spend ledger_entry=1
+server   20:59:03  SPENDING VOTE OPENED: vote=1 requester=M1 amount=50 reason=pizza
+server   20:59:03  WEAK no-encryption: sent PLAIN frame #5 to M1 (69 bytes, readable in Wireshark)
+server   20:59:03  M1 closed the connection
+server   20:59:03  connection with M1 ended: y erased
+server   21:11:00  server stopped

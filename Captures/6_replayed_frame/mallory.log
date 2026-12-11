@@ -1,0 +1,10 @@
+mallory  21:42:40  replay-frame: listening on 127.0.0.1:6000, forwarding to 127.0.0.1:5050; target = member's encrypted frame with counter 0
+mallory  21:42:53  member connected to Mallory; opened my own connection to the server 127.0.0.1:5050
+mallory  21:42:53  member -> server frame 0: clear JSON {X,cert} (579 bytes): forwarded
+mallory  21:42:53  server -> member frame 0: clear JSON {Y,cert,sig} (732 bytes): forwarded
+mallory  21:42:53  member -> server frame 1: clear JSON {sig} (150 bytes): forwarded
+mallory  21:42:53  member -> server frame 2: encrypted, counter=0 ciphertext=d24d4991 (568 bytes): captured and forwarded
+mallory  21:42:53  REPLAY: sent the same frame to the server again: counter=0 ciphertext=d24d4991
+mallory  21:42:53  server -> member frame 1: encrypted, counter=0 ciphertext=1536e966 (59 bytes): forwarded
+mallory  21:42:53  server CLOSED the connection after the replayed frame: attack STOPPED (the server log shows why)
+mallory  21:45:48  mallory stopped

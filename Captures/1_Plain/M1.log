@@ -1,0 +1,30 @@
+M1       20:59:03  starting: group 10005950-13001484-13003584-13004912, t=3, n=5, weak=no-encryption
+M1       20:59:03  WEAK no-encryption: frames after the handshake are NOT encrypted (capture 1_plain only)
+M1       20:59:03  connected to 127.0.0.1:5050: starting handshake
+M1       20:59:03  handshake step 1: sent certificate M1 and fresh X=04b34e1d
+M1       20:59:03  certificate server: founder signature OK (sig=30450220)
+M1       20:59:03  certificate server: group OK (10005950-13001484-13003584-13004912)
+M1       20:59:03  certificate server: name OK (expected server)
+M1       20:59:03  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+M1       20:59:03  certificate server: ACCEPTED
+M1       20:59:03  handshake step 2: server certificate OK, Y=04f9049e, server signature OK (sig=30460221)
+M1       20:59:03  handshake step 3: sent member signature (sig=30460221)
+M1       20:59:03  handshake with server complete: X=04b34e1d Y=04f9049e
+M1       20:59:03  WEAK no-encryption: handshake with server done, x erased, NO session keys: every frame from now on is sent in clear
+M1       20:59:03  WEAK no-encryption: sent PLAIN frame #0 to server (540 bytes, readable in Wireshark)
+M1       20:59:03  WEAK no-encryption: received PLAIN frame #0 from server
+M1       20:59:03  register: sent X_M=807b0f3e, server says {'ok': True, 'type': 'registered'}
+M1       20:59:03  WEAK no-encryption: sent PLAIN frame #1 to server (535 bytes, readable in Wireshark)
+M1       20:59:03  WEAK no-encryption: received PLAIN frame #1 from server
+M1       20:59:03  WEAK no-encryption: sent PLAIN frame #2 to server (537 bytes, readable in Wireshark)
+M1       20:59:03  WEAK no-encryption: received PLAIN frame #2 from server
+M1       20:59:03  interactive login: R=2fcf565b e=2587b22a z=39944e53: OK
+M1       20:59:03  WEAK no-encryption: sent PLAIN frame #3 to server (24 bytes, readable in Wireshark)
+M1       20:59:03  WEAK no-encryption: received PLAIN frame #3 from server
+M1       20:59:03  WEAK no-encryption: sent PLAIN frame #4 to server (1056 bytes, readable in Wireshark)
+M1       20:59:03  WEAK no-encryption: received PLAIN frame #4 from server
+M1       20:59:03  non-interactive login: N=6451aa70 R=bb2045a0 e=56265c47 z=7074e51c: OK
+M1       20:59:03  WEAK no-encryption: sent PLAIN frame #5 to server (240 bytes, readable in Wireshark)
+M1       20:59:03  WEAK no-encryption: received PLAIN frame #5 from server
+M1       20:59:03  signed request accepted: seq=2 op=spend response={'ledger_index': 1, 'ok': True, 'seq': 2, 'type': 'request-result', 'vote': 1}
+M1       20:59:03  connection ended: x erased

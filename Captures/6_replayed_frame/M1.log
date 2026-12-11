@@ -1,0 +1,18 @@
+M1       21:42:53  starting: group 10005950-13001484-13003584-13004912, t=3, n=5, weak=none
+M1       21:42:53  connected to 127.0.0.1:6000: starting handshake
+M1       21:42:53  handshake step 1: sent certificate M1 and fresh X=0416d437
+M1       21:42:53  certificate server: founder signature OK (sig=30450220)
+M1       21:42:53  certificate server: group OK (10005950-13001484-13003584-13004912)
+M1       21:42:53  certificate server: name OK (expected server)
+M1       21:42:53  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+M1       21:42:53  certificate server: ACCEPTED
+M1       21:42:53  handshake step 2: server certificate OK, Y=048ad6e8, server signature OK (sig=30450221)
+M1       21:42:53  handshake step 3: sent member signature (sig=30440221)
+M1       21:42:53  handshake with server complete: X=0416d437 Y=048ad6e8
+M1       21:42:53  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|59af613e..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+M1       21:42:53  sent encrypted frame to server: counter=0 ciphertext=d24d4991 (568 bytes)
+M1       21:42:53  received encrypted frame from server: counter=0 decryption OK
+M1       21:42:53  register: sent X_M=807b0f3e, server says {'ok': True, 'type': 'registered'}
+M1       21:42:53  sent encrypted frame to server: counter=1 ciphertext=0bd691e2 (563 bytes)
+M1       21:42:53  connection failed: [WinError 10053] An established connection was aborted by the software in your host machine
+M1       21:42:53  connection ended: x erased

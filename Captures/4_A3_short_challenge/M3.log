@@ -1,0 +1,29 @@
+M3       21:37:53  starting: group 10005950-13001484-13003584-13004912, t=3, n=5, weak=none
+M3       21:37:53  connected to 127.0.0.1:5050: starting handshake
+M3       21:37:53  handshake step 1: sent certificate M3 and fresh X=043371b7
+M3       21:37:53  certificate server: founder signature OK (sig=30450220)
+M3       21:37:53  certificate server: group OK (10005950-13001484-13003584-13004912)
+M3       21:37:53  certificate server: name OK (expected server)
+M3       21:37:53  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+M3       21:37:53  certificate server: ACCEPTED
+M3       21:37:53  handshake step 2: server certificate OK, Y=04fb077a, server signature OK (sig=30460221)
+M3       21:37:53  handshake step 3: sent member signature (sig=30460221)
+M3       21:37:53  handshake with server complete: X=043371b7 Y=04fb077a
+M3       21:37:53  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|51ff094a..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+M3       21:37:53  sent encrypted frame to server: counter=0 ciphertext=48dafa72 (568 bytes)
+M3       21:37:53  received encrypted frame from server: counter=0 decryption OK
+M3       21:37:53  register: sent X_M=5b541993, server says {'ok': True, 'type': 'registered'}
+M3       21:37:53  sent encrypted frame to server: counter=1 ciphertext=2ae38b98 (563 bytes)
+M3       21:37:53  received encrypted frame from server: counter=1 decryption OK
+M3       21:37:53  sent encrypted frame to server: counter=2 ciphertext=7a595ebd (565 bytes)
+M3       21:37:53  received encrypted frame from server: counter=2 decryption OK
+M3       21:37:53  interactive login: R=caf3c9ca e=e z=530da4e4: OK
+M3       21:37:53  sent encrypted frame to server: counter=3 ciphertext=3abe44a1 (52 bytes)
+M3       21:37:53  received encrypted frame from server: counter=3 decryption OK
+M3       21:37:53  sent encrypted frame to server: counter=4 ciphertext=0253db55 (1085 bytes)
+M3       21:37:53  received encrypted frame from server: counter=4 decryption OK
+M3       21:37:53  non-interactive login: N=da3081d3 R=a188b1ed e=28bcda79 z=5d3e39e0: OK
+M3       21:37:53  sent encrypted frame to server: counter=5 ciphertext=4bbf2f0c (268 bytes)
+M3       21:37:53  received encrypted frame from server: counter=5 decryption OK
+M3       21:37:53  signed request accepted: seq=2 op=spend response={'ledger_index': 1, 'ok': True, 'seq': 2, 'type': 'request-result', 'vote': 1}
+M3       21:37:53  connection ended: x erased

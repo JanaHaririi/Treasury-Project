@@ -1,0 +1,22 @@
+server   21:42:22  starting: group 10005950-13001484-13003584-13004912, t=3, n=5, weak=none
+server   21:42:22  listening on 127.0.0.1:5050
+server   21:42:53  connection from ('127.0.0.1', 53328): starting handshake
+server   21:42:53  certificate M1: founder signature OK (sig=30460221)
+server   21:42:53  certificate M1: group OK (10005950-13001484-13003584-13004912)
+server   21:42:53  certificate M1: name OK (expected M1)
+server   21:42:53  certificate M1: expiry OK (expires 2026-12-31, today 2026-12-09)
+server   21:42:53  certificate M1: ACCEPTED
+server   21:42:53  handshake step 1 from M1: certificate OK, X=0416d437
+server   21:42:53  handshake step 2 to M1: sent Y=048ad6e8, server signature sig=30450221
+server   21:42:53  handshake step 3 from M1: member signature OK (sig=30440221)
+server   21:42:53  handshake with M1 complete: X=0416d437 Y=048ad6e8
+server   21:42:53  session keys with M1: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|59af613e..., 64 bytes -> member->server key + server->member key; y erased; AES-256-GCM channel ON, counters start at 0
+server   21:42:53  received encrypted frame from M1: counter=0 decryption OK
+server   21:42:53  message from M1: {'X_M': '807b0f3eccac15b48af7a2fd2c54dedf509f886501833e0aaa8ef334194a6c0ab417122d31d86eaaa9f208c86bcc7c66bb4a48d39ed63ba341d3524842f0b1683bf17d1bf2ff4abb9ceb44e3cdeda8af14d5d0e1b5e00acdd39ddf43cccaef3878c721f6eed8a5d8857206d38ea5015633342ab5f1a52d37b09ac4e35d2a2c522498259e0d74d8a95ca77dc2861ba0b1e852840f7f48e4fc284612788f47a9c61703690df81d7faf7d44fbbc83e4f2d410903ff8248d1b0dcc06b06192f95b42628c2e7fb23145134507a55f3bc351cff0987e75978fc85dea32ad719d0d28de2dd11a48dfab4cbaceb2bac5d3ae7f256bf6d50ecc5f3c7f348d6901eb82f4d1', 'type': 'register'}
+server   21:42:53  register M1: X_M=807b0f3e 1 < X_M < p and X_M^q = 1: OK
+server   21:42:53  register M1: X_M=807b0f3e stored
+server   21:42:53  sent encrypted frame to M1: counter=0 ciphertext=1536e966 (59 bytes)
+server   21:42:53  frame from M1 REJECTED: frame counter 0, expected 1: replayed frame, closing connection
+server   21:42:53  connection from ('127.0.0.1', 53328) closed: frame counter 0, expected 1: replayed frame
+server   21:42:53  connection with M1 ended: y erased
+server   21:45:52  server stopped

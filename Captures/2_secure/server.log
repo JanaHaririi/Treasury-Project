@@ -1,0 +1,42 @@
+server   21:17:18  starting: group 10005950-13001484-13003584-13004912, t=3, n=5, weak=none
+server   21:17:18  listening on 127.0.0.1:5050
+server   21:17:38  connection from ('127.0.0.1', 54490): starting handshake
+server   21:17:38  certificate M1: founder signature OK (sig=30460221)
+server   21:17:38  certificate M1: group OK (10005950-13001484-13003584-13004912)
+server   21:17:38  certificate M1: name OK (expected M1)
+server   21:17:38  certificate M1: expiry OK (expires 2026-12-31, today 2026-12-09)
+server   21:17:38  certificate M1: ACCEPTED
+server   21:17:38  handshake step 1 from M1: certificate OK, X=044598fd
+server   21:17:38  handshake step 2 to M1: sent Y=0429c783, server signature sig=30450221
+server   21:17:38  handshake step 3 from M1: member signature OK (sig=30450220)
+server   21:17:38  handshake with M1 complete: X=044598fd Y=0429c783
+server   21:17:38  session keys with M1: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|54402429..., 64 bytes -> member->server key + server->member key; y erased; AES-256-GCM channel ON, counters start at 0
+server   21:17:38  received encrypted frame from M1: counter=0 decryption OK
+server   21:17:38  message from M1: {'X_M': '807b0f3eccac15b48af7a2fd2c54dedf509f886501833e0aaa8ef334194a6c0ab417122d31d86eaaa9f208c86bcc7c66bb4a48d39ed63ba341d3524842f0b1683bf17d1bf2ff4abb9ceb44e3cdeda8af14d5d0e1b5e00acdd39ddf43cccaef3878c721f6eed8a5d8857206d38ea5015633342ab5f1a52d37b09ac4e35d2a2c522498259e0d74d8a95ca77dc2861ba0b1e852840f7f48e4fc284612788f47a9c61703690df81d7faf7d44fbbc83e4f2d410903ff8248d1b0dcc06b06192f95b42628c2e7fb23145134507a55f3bc351cff0987e75978fc85dea32ad719d0d28de2dd11a48dfab4cbaceb2bac5d3ae7f256bf6d50ecc5f3c7f348d6901eb82f4d1', 'type': 'register'}
+server   21:17:38  register M1: X_M=807b0f3e 1 < X_M < p and X_M^q = 1: OK
+server   21:17:38  register M1: X_M=807b0f3e stored
+server   21:17:38  sent encrypted frame to M1: counter=0 ciphertext=6b5e9516 (59 bytes)
+server   21:17:38  received encrypted frame from M1: counter=1 decryption OK
+server   21:17:38  message from M1: {'R': '8740f7abe623d0227edb44caa4d378c5ef0059a96469aedd9ffb94702af2c181e498d5e5a9e270494d712e18e422340aeee268f4f9869af49f17a0825f672d4c052c707d4de56f599a4deaa8dd3e88506bfd0f8b2d64a3b20dcde871128cf1d32b7f378941bdc2f8017c322eaecb19d8ee88831e8434f50c9dfe7e33109ccfbffcb7c118286b41d5db016723ca6b28b8bcbd16f2c3bddc5d7c9be048737de2bf206f390a7e295f8a346e0bcb15f9a5d17d923c7bbe10423a473ffe366a76a6191b1ddf660834dcbf18900a8ec707fac51471523d3a48fd2ddbe9c60e0f13382288c54d7295885326639ffbb3702a07cf5fc58296228cdc1859f916a0b126347e', 'type': 'login'}
+server   21:17:38  login M1: received R=8740f7ab, sent challenge e=22844a01
+server   21:17:38  sent encrypted frame to M1: counter=1 ciphertext=6e1ddaee (87 bytes)
+server   21:17:38  received encrypted frame from M1: counter=2 decryption OK
+server   21:17:38  message from M1: {'type': 'login-z', 'z': '3f1a325fec8ffd3167b49d21080e15f9d7aeddf769d9e091643c51865efac0e4d8bf32c1610c59d2d679f8e77214f0e627e764b53195776a5c57d2f0a73b2c0dcdf32b097ddb007922b5364c1b97c39ab472845959273e4b96ec5129bfd133c83aa1e65cd076eed6b71753057e37bb7760202b2ed919e11ac808ef12967ac3319fa867c53bc603f0fa21304fb623a2602f97a841f93aaa520524e590f5d760d5b0430bcc9c809d594b9f76ffe1b5ae2b356d4847c6b625421979d8c3801c0f40541c45c22894afe3d72edf1b3e30b240f960afa8112cff37ba12e6c7113c8a8efd112b3cb2126e788b05d8f356f166658accea69ebb5ac23a93f5b51d9c7ff60'}
+server   21:17:38  login M1: R=8740f7ab e=22844a01 z=3f1a325f g^z = R*X^e: OK
+server   21:17:38  sent encrypted frame to M1: counter=2 ciphertext=64f4e2fe (61 bytes)
+server   21:17:38  received encrypted frame from M1: counter=3 decryption OK
+server   21:17:38  message from M1: {'type': 'nonce-request'}
+server   21:17:38  login M1: sent fresh N=4ffcc947
+server   21:17:38  sent encrypted frame to M1: counter=3 ciphertext=20f3263f (83 bytes)
+server   21:17:38  received encrypted frame from M1: counter=4 decryption OK
+server   21:17:38  message from M1: {'R': '76e6d2c0040ef01bc872c7f45a4ddf15c81504183ae6f71f61215f11c4595937e512fd37a7b2e0bc60268d2d4520bc9d63243550a08c214634c5b5b150d02d0cef56c404a4d9a8c47d8c0e24631458e7018754361505842489485ba0b6584c3b78b9b7c6477f8be562bf7c8e8c2805923db961046089eb86930186025830d4de72c1948caaf0f00d9c655d83b533da0bffa9cffa5c5cf28927b3d5c5cdb8becc23f1e0eb37995a007b761298cff3ae4d204f43f32b5e6988bcdd1d4b054cc2e4c36c490c3c7d64f1bfa37f1f077c36cb11f5b4f49d54dd19891838a42b92d5e56c7d0234eef761d7c37383b71d142b0c76af9152b6d3eb3baec400c519868788', 'type': 'login-ni', 'z': '405b514614cea1d6ee957cf177970214bb19aea7a6d2c63c4f1f4b651518e9205b3e4c3448654bb81eea502de77c1f6ef8338d668baa8d58975b2f124e77a400bf57fb0f26abb66699b28bb37aa3656ce8e4e33af7f7f2c48b1cc6bebaccc21d32e76da958f4f3658dbd2f895dcffaff890df49ed372c7c8288a69594a20239be7ef5a54ba721bfb9d283b14ee3861fedb28120aa4acf8742fa1c373a35557f613b3f2a834e22783f400fe7e576ccef210636bf240b75737ab64d3504699ea6771a47c068340d5e387dfb04b773c3e0cd571f771e160af8ce0f96ad8c74f513f527264440c05a753d39e57786d7920ed7b457b5c2ac1e8023bffebb2a58b767d'}
+server   21:17:38  login M1 (non-interactive): N=4ffcc947 R=76e6d2c0 e=25e87f16 z=405b5146 e=H(login,name,X_M,R,N), g^z = R*X^e: OK
+server   21:17:38  sent encrypted frame to M1: counter=4 ciphertext=c10160bb (61 bytes)
+server   21:17:38  received encrypted frame from M1: counter=5 decryption OK
+server   21:17:38  message from M1: {'request': {'body': {'amount': 50, 'reason': 'pizza'}, 'op': 'spend', 'seq': 3, 'sig': '30440220063822fe2697ff46b44ca8f2f1d60031abdebca4c6be7011b1ea10f8528ae53e02207bbe55a2c509906e3501067db08b020c5c08a4bddfcfc10f4363e2652533b2e1'}, 'type': 'request'}
+server   21:17:38  signed request accepted: member=M1 seq=3 op=spend ledger_entry=1
+server   21:17:38  SPENDING VOTE OPENED: vote=1 requester=M1 amount=50 reason=pizza
+server   21:17:38  sent encrypted frame to M1: counter=5 ciphertext=dead5f1d (97 bytes)
+server   21:17:38  M1 closed the connection
+server   21:17:38  connection with M1 ended: y erased
+server   21:25:26  server stopped

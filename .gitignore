@@ -8,3 +8,6 @@ runtime/
 *.secret
 *.share
 *.pcapng
+
+!Captures/**/*.log
+!Captures/**/*.pcapng

@@ -1,0 +1,30 @@
+M1       21:29:12  starting: group 10005950-13001484-13003584-13004912, t=3, n=5, weak=unsigned-handshake
+M1       21:29:12  WEAK unsigned-handshake: the handshake is not signed (attack A1 only)
+M1       21:29:12  connected to 127.0.0.1:6000: starting handshake
+M1       21:29:12  handshake step 1: sent certificate M1 and fresh X=04cf6fa2
+M1       21:29:12  certificate server: founder signature OK (sig=30450220)
+M1       21:29:12  certificate server: group OK (10005950-13001484-13003584-13004912)
+M1       21:29:12  certificate server: name OK (expected server)
+M1       21:29:12  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+M1       21:29:12  certificate server: ACCEPTED
+M1       21:29:12  handshake step 2: WEAK unsigned-handshake, server signature not checked, Y=04505383
+M1       21:29:12  handshake step 3: WEAK unsigned-handshake, no member signature sent
+M1       21:29:12  handshake with server complete: X=04cf6fa2 Y=04505383
+M1       21:29:12  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|c53dd34a..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+M1       21:29:12  sent encrypted frame to server: counter=0 ciphertext=36b7d5a1 (568 bytes)
+M1       21:29:12  received encrypted frame from server: counter=0 decryption OK
+M1       21:29:12  register: sent X_M=807b0f3e, server says {'ok': True, 'type': 'registered'}
+M1       21:29:13  sent encrypted frame to server: counter=1 ciphertext=ccc9f20d (563 bytes)
+M1       21:29:13  received encrypted frame from server: counter=1 decryption OK
+M1       21:29:13  sent encrypted frame to server: counter=2 ciphertext=a41eb7f2 (565 bytes)
+M1       21:29:13  received encrypted frame from server: counter=2 decryption OK
+M1       21:29:13  interactive login: R=938497d8 e=3c818d21 z=4a1704a8: OK
+M1       21:29:13  sent encrypted frame to server: counter=3 ciphertext=fef95386 (52 bytes)
+M1       21:29:13  received encrypted frame from server: counter=3 decryption OK
+M1       21:29:13  sent encrypted frame to server: counter=4 ciphertext=7270f7e8 (1084 bytes)
+M1       21:29:13  received encrypted frame from server: counter=4 decryption OK
+M1       21:29:13  non-interactive login: N=9830cdaf R=ac5aa9dc e=a191c18e z=18d886d1: OK
+M1       21:29:13  sent encrypted frame to server: counter=5 ciphertext=84154abb (270 bytes)
+M1       21:29:13  received encrypted frame from server: counter=5 decryption OK
+M1       21:29:13  signed request rejected by server: {'error': 'invalid signature or sequence number', 'ok': False, 'type': 'request-result'}
+M1       21:29:13  connection ended: x erased

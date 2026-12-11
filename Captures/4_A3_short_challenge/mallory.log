@@ -1,0 +1,1470 @@
+mallory  21:38:12  A3: attacking M3's interactive login; using only the public X_M=5b541993 (never x_M)
+mallory  21:38:12  A3: Mallory bets the 4-bit challenge: R = g^z * X_M^(-e'), wins when e == e'
+mallory  21:38:12  A3: one fresh connection per attempt (so the capture's connection count matches this log)
+mallory  21:38:13  handshake step 1: sent certificate M3 and fresh X=040e6840
+mallory  21:38:13  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:13  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:13  certificate server: name OK (expected server)
+mallory  21:38:13  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:13  certificate server: ACCEPTED
+mallory  21:38:13  handshake step 2: server certificate OK, Y=04ff86d9, server signature OK (sig=30450221)
+mallory  21:38:13  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:13  handshake with server complete: X=040e6840 Y=04ff86d9
+mallory  21:38:13  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|2dfceb43..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:13  sent encrypted frame to server: counter=0 ciphertext=f3d7d971 (568 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=1 ciphertext=6cb98a5f (563 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=2 ciphertext=75407d3d (564 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:13  handshake step 1: sent certificate M3 and fresh X=04eef27e
+mallory  21:38:13  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:13  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:13  certificate server: name OK (expected server)
+mallory  21:38:13  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:13  certificate server: ACCEPTED
+mallory  21:38:13  handshake step 2: server certificate OK, Y=04014642, server signature OK (sig=30450220)
+mallory  21:38:13  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:13  handshake with server complete: X=04eef27e Y=04014642
+mallory  21:38:13  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|f7a4bb30..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:13  sent encrypted frame to server: counter=0 ciphertext=7587fb2a (568 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=1 ciphertext=6df97207 (563 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=2 ciphertext=910f8d6e (564 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:13  handshake step 1: sent certificate M3 and fresh X=041b8176
+mallory  21:38:13  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:13  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:13  certificate server: name OK (expected server)
+mallory  21:38:13  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:13  certificate server: ACCEPTED
+mallory  21:38:13  handshake step 2: server certificate OK, Y=04870032, server signature OK (sig=30440220)
+mallory  21:38:13  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:13  handshake with server complete: X=041b8176 Y=04870032
+mallory  21:38:13  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|bf811839..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:13  sent encrypted frame to server: counter=0 ciphertext=cc4d0a1b (568 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=1 ciphertext=4ff54c4c (563 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=2 ciphertext=9239d58d (565 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:13  handshake step 1: sent certificate M3 and fresh X=04cc68b8
+mallory  21:38:13  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:13  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:13  certificate server: name OK (expected server)
+mallory  21:38:13  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:13  certificate server: ACCEPTED
+mallory  21:38:13  handshake step 2: server certificate OK, Y=04c81237, server signature OK (sig=30450221)
+mallory  21:38:13  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:13  handshake with server complete: X=04cc68b8 Y=04c81237
+mallory  21:38:13  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|e46f4e46..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:13  sent encrypted frame to server: counter=0 ciphertext=6b3e469e (568 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=1 ciphertext=b56bdc86 (563 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=2 ciphertext=6c30e27d (565 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:13  handshake step 1: sent certificate M3 and fresh X=04133676
+mallory  21:38:13  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:13  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:13  certificate server: name OK (expected server)
+mallory  21:38:13  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:13  certificate server: ACCEPTED
+mallory  21:38:13  handshake step 2: server certificate OK, Y=04612d1e, server signature OK (sig=30460221)
+mallory  21:38:13  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:13  handshake with server complete: X=04133676 Y=04612d1e
+mallory  21:38:13  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|4b57cc73..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:13  sent encrypted frame to server: counter=0 ciphertext=1f1bcf93 (568 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=1 ciphertext=60a62686 (563 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=2 ciphertext=7b5ef630 (565 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:13  handshake step 1: sent certificate M3 and fresh X=0411b5b3
+mallory  21:38:13  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:13  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:13  certificate server: name OK (expected server)
+mallory  21:38:13  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:13  certificate server: ACCEPTED
+mallory  21:38:13  handshake step 2: server certificate OK, Y=044723b7, server signature OK (sig=30450220)
+mallory  21:38:13  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:13  handshake with server complete: X=0411b5b3 Y=044723b7
+mallory  21:38:13  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|0f38f889..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:13  sent encrypted frame to server: counter=0 ciphertext=0a003bbd (568 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=1 ciphertext=c53ee6e1 (563 bytes)
+mallory  21:38:13  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:13  sent encrypted frame to server: counter=2 ciphertext=021a018a (565 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:14  handshake step 1: sent certificate M3 and fresh X=04c1bfc2
+mallory  21:38:14  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:14  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:14  certificate server: name OK (expected server)
+mallory  21:38:14  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:14  certificate server: ACCEPTED
+mallory  21:38:14  handshake step 2: server certificate OK, Y=0414feed, server signature OK (sig=30450220)
+mallory  21:38:14  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:14  handshake with server complete: X=04c1bfc2 Y=0414feed
+mallory  21:38:14  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|73390e1d..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:14  sent encrypted frame to server: counter=0 ciphertext=4c6227f2 (568 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=1 ciphertext=684bea27 (563 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=2 ciphertext=746ffe31 (565 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:14  handshake step 1: sent certificate M3 and fresh X=04f12144
+mallory  21:38:14  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:14  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:14  certificate server: name OK (expected server)
+mallory  21:38:14  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:14  certificate server: ACCEPTED
+mallory  21:38:14  handshake step 2: server certificate OK, Y=04eb1605, server signature OK (sig=30450221)
+mallory  21:38:14  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:14  handshake with server complete: X=04f12144 Y=04eb1605
+mallory  21:38:14  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|bacc7dc9..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:14  sent encrypted frame to server: counter=0 ciphertext=4379d491 (568 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=1 ciphertext=e2bbba60 (563 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=2 ciphertext=3e4b2efb (565 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:14  handshake step 1: sent certificate M3 and fresh X=044d4515
+mallory  21:38:14  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:14  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:14  certificate server: name OK (expected server)
+mallory  21:38:14  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:14  certificate server: ACCEPTED
+mallory  21:38:14  handshake step 2: server certificate OK, Y=0476c4c8, server signature OK (sig=30460221)
+mallory  21:38:14  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:14  handshake with server complete: X=044d4515 Y=0476c4c8
+mallory  21:38:14  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|9f47f99f..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:14  sent encrypted frame to server: counter=0 ciphertext=2d29acef (568 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=1 ciphertext=a78990c4 (563 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=2 ciphertext=97cfc4d5 (565 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:14  handshake step 1: sent certificate M3 and fresh X=04527421
+mallory  21:38:14  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:14  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:14  certificate server: name OK (expected server)
+mallory  21:38:14  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:14  certificate server: ACCEPTED
+mallory  21:38:14  handshake step 2: server certificate OK, Y=04b88b6a, server signature OK (sig=30450220)
+mallory  21:38:14  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:14  handshake with server complete: X=04527421 Y=04b88b6a
+mallory  21:38:14  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|6c2048b0..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:14  sent encrypted frame to server: counter=0 ciphertext=dbfaf5a7 (568 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=1 ciphertext=273f306a (563 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=2 ciphertext=95ffe3c8 (565 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:14  handshake step 1: sent certificate M3 and fresh X=04521f09
+mallory  21:38:14  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:14  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:14  certificate server: name OK (expected server)
+mallory  21:38:14  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:14  certificate server: ACCEPTED
+mallory  21:38:14  handshake step 2: server certificate OK, Y=04b841c7, server signature OK (sig=30460221)
+mallory  21:38:14  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:14  handshake with server complete: X=04521f09 Y=04b841c7
+mallory  21:38:14  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|419ae5c8..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:14  sent encrypted frame to server: counter=0 ciphertext=3dc29ddc (568 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=1 ciphertext=bb34082e (563 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=2 ciphertext=e435491c (565 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:14  handshake step 1: sent certificate M3 and fresh X=045c5ae1
+mallory  21:38:14  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:14  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:14  certificate server: name OK (expected server)
+mallory  21:38:14  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:14  certificate server: ACCEPTED
+mallory  21:38:14  handshake step 2: server certificate OK, Y=04e7362b, server signature OK (sig=30450221)
+mallory  21:38:14  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:14  handshake with server complete: X=045c5ae1 Y=04e7362b
+mallory  21:38:14  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|4b4aefe7..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:14  sent encrypted frame to server: counter=0 ciphertext=58e34424 (568 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=1 ciphertext=cb6e8ce2 (563 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:14  sent encrypted frame to server: counter=2 ciphertext=4808fcc3 (565 bytes)
+mallory  21:38:14  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:15  handshake step 1: sent certificate M3 and fresh X=04f905ef
+mallory  21:38:15  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:15  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:15  certificate server: name OK (expected server)
+mallory  21:38:15  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:15  certificate server: ACCEPTED
+mallory  21:38:15  handshake step 2: server certificate OK, Y=0491a8f0, server signature OK (sig=30460221)
+mallory  21:38:15  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:15  handshake with server complete: X=04f905ef Y=0491a8f0
+mallory  21:38:15  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|69599a80..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:15  sent encrypted frame to server: counter=0 ciphertext=dac5a454 (568 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=1 ciphertext=fabce41b (563 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=2 ciphertext=a21c3a4d (565 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:15  handshake step 1: sent certificate M3 and fresh X=04c5cae5
+mallory  21:38:15  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:15  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:15  certificate server: name OK (expected server)
+mallory  21:38:15  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:15  certificate server: ACCEPTED
+mallory  21:38:15  handshake step 2: server certificate OK, Y=04fca351, server signature OK (sig=30460221)
+mallory  21:38:15  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:15  handshake with server complete: X=04c5cae5 Y=04fca351
+mallory  21:38:15  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|a71cafd2..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:15  sent encrypted frame to server: counter=0 ciphertext=3a7ad78a (568 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=1 ciphertext=5f5c0df1 (563 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=2 ciphertext=d21606a8 (564 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:15  handshake step 1: sent certificate M3 and fresh X=046d64fe
+mallory  21:38:15  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:15  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:15  certificate server: name OK (expected server)
+mallory  21:38:15  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:15  certificate server: ACCEPTED
+mallory  21:38:15  handshake step 2: server certificate OK, Y=04dd87fa, server signature OK (sig=30460221)
+mallory  21:38:15  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:15  handshake with server complete: X=046d64fe Y=04dd87fa
+mallory  21:38:15  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|1b245e33..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:15  sent encrypted frame to server: counter=0 ciphertext=c5a0b9a7 (568 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=1 ciphertext=b58ae05b (563 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=2 ciphertext=5c4cf7e8 (565 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:15  handshake step 1: sent certificate M3 and fresh X=044d3787
+mallory  21:38:15  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:15  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:15  certificate server: name OK (expected server)
+mallory  21:38:15  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:15  certificate server: ACCEPTED
+mallory  21:38:15  handshake step 2: server certificate OK, Y=0422142f, server signature OK (sig=30460221)
+mallory  21:38:15  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:15  handshake with server complete: X=044d3787 Y=0422142f
+mallory  21:38:15  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|407b9f31..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:15  sent encrypted frame to server: counter=0 ciphertext=457d1733 (568 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=1 ciphertext=e372ec3e (563 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=2 ciphertext=54b22ec6 (565 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:15  handshake step 1: sent certificate M3 and fresh X=0435bf29
+mallory  21:38:15  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:15  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:15  certificate server: name OK (expected server)
+mallory  21:38:15  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:15  certificate server: ACCEPTED
+mallory  21:38:15  handshake step 2: server certificate OK, Y=042faa20, server signature OK (sig=30450221)
+mallory  21:38:15  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:15  handshake with server complete: X=0435bf29 Y=042faa20
+mallory  21:38:15  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|ddb83200..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:15  sent encrypted frame to server: counter=0 ciphertext=743d44e5 (568 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=1 ciphertext=8a7c9662 (563 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=2 ciphertext=422a458a (565 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:15  handshake step 1: sent certificate M3 and fresh X=041976ea
+mallory  21:38:15  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:15  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:15  certificate server: name OK (expected server)
+mallory  21:38:15  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:15  certificate server: ACCEPTED
+mallory  21:38:15  handshake step 2: server certificate OK, Y=0415d58a, server signature OK (sig=30460221)
+mallory  21:38:15  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:15  handshake with server complete: X=041976ea Y=0415d58a
+mallory  21:38:15  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|d831dee8..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:15  sent encrypted frame to server: counter=0 ciphertext=9ef30fb0 (568 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=1 ciphertext=97791614 (563 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:15  sent encrypted frame to server: counter=2 ciphertext=c7b3d97b (565 bytes)
+mallory  21:38:15  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:15  handshake step 1: sent certificate M3 and fresh X=046e8d31
+mallory  21:38:15  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:15  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:15  certificate server: name OK (expected server)
+mallory  21:38:15  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:15  certificate server: ACCEPTED
+mallory  21:38:15  handshake step 2: server certificate OK, Y=04dd53b4, server signature OK (sig=30440220)
+mallory  21:38:15  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:15  handshake with server complete: X=046e8d31 Y=04dd53b4
+mallory  21:38:15  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|a1f6b39d..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:15  sent encrypted frame to server: counter=0 ciphertext=be2104fb (568 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=1 ciphertext=f3565005 (563 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=2 ciphertext=e6a92a5c (565 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:16  handshake step 1: sent certificate M3 and fresh X=046b618a
+mallory  21:38:16  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:16  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:16  certificate server: name OK (expected server)
+mallory  21:38:16  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:16  certificate server: ACCEPTED
+mallory  21:38:16  handshake step 2: server certificate OK, Y=04329f12, server signature OK (sig=30460221)
+mallory  21:38:16  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:16  handshake with server complete: X=046b618a Y=04329f12
+mallory  21:38:16  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|acbe586f..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:16  sent encrypted frame to server: counter=0 ciphertext=64011bb1 (568 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=1 ciphertext=103b5883 (563 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=2 ciphertext=70773a15 (565 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:16  handshake step 1: sent certificate M3 and fresh X=04957739
+mallory  21:38:16  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:16  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:16  certificate server: name OK (expected server)
+mallory  21:38:16  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:16  certificate server: ACCEPTED
+mallory  21:38:16  handshake step 2: server certificate OK, Y=04819ff8, server signature OK (sig=30450221)
+mallory  21:38:16  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:16  handshake with server complete: X=04957739 Y=04819ff8
+mallory  21:38:16  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|78ffb0a1..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:16  sent encrypted frame to server: counter=0 ciphertext=f6be44b6 (568 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=1 ciphertext=a09d070e (563 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=2 ciphertext=109541b4 (564 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:16  handshake step 1: sent certificate M3 and fresh X=04d402ab
+mallory  21:38:16  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:16  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:16  certificate server: name OK (expected server)
+mallory  21:38:16  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:16  certificate server: ACCEPTED
+mallory  21:38:16  handshake step 2: server certificate OK, Y=04b7c88e, server signature OK (sig=30450220)
+mallory  21:38:16  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:16  handshake with server complete: X=04d402ab Y=04b7c88e
+mallory  21:38:16  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|6d0d09a7..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:16  sent encrypted frame to server: counter=0 ciphertext=35edcff8 (568 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=1 ciphertext=3437bef7 (563 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=2 ciphertext=6975b001 (565 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:16  handshake step 1: sent certificate M3 and fresh X=04d9ae3b
+mallory  21:38:16  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:16  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:16  certificate server: name OK (expected server)
+mallory  21:38:16  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:16  certificate server: ACCEPTED
+mallory  21:38:16  handshake step 2: server certificate OK, Y=04312550, server signature OK (sig=30460221)
+mallory  21:38:16  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:16  handshake with server complete: X=04d9ae3b Y=04312550
+mallory  21:38:16  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|8c881fb4..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:16  sent encrypted frame to server: counter=0 ciphertext=4545480d (568 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=1 ciphertext=6e9d8c9a (562 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=2 ciphertext=efbcd946 (565 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:16  handshake step 1: sent certificate M3 and fresh X=04ba78d9
+mallory  21:38:16  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:16  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:16  certificate server: name OK (expected server)
+mallory  21:38:16  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:16  certificate server: ACCEPTED
+mallory  21:38:16  handshake step 2: server certificate OK, Y=0438de88, server signature OK (sig=30450220)
+mallory  21:38:16  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:16  handshake with server complete: X=04ba78d9 Y=0438de88
+mallory  21:38:16  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|f36f68e4..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:16  sent encrypted frame to server: counter=0 ciphertext=3de37c3f (568 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=1 ciphertext=f1b3c088 (563 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=2 ciphertext=8ea229fe (565 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:16  handshake step 1: sent certificate M3 and fresh X=04176c99
+mallory  21:38:16  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:16  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:16  certificate server: name OK (expected server)
+mallory  21:38:16  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:16  certificate server: ACCEPTED
+mallory  21:38:16  handshake step 2: server certificate OK, Y=0413a936, server signature OK (sig=30440220)
+mallory  21:38:16  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:16  handshake with server complete: X=04176c99 Y=0413a936
+mallory  21:38:16  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|6073c79e..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:16  sent encrypted frame to server: counter=0 ciphertext=9d239358 (568 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=1 ciphertext=1a966f3b (563 bytes)
+mallory  21:38:16  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:16  sent encrypted frame to server: counter=2 ciphertext=a7a28ada (565 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:17  handshake step 1: sent certificate M3 and fresh X=04be740a
+mallory  21:38:17  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:17  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:17  certificate server: name OK (expected server)
+mallory  21:38:17  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:17  certificate server: ACCEPTED
+mallory  21:38:17  handshake step 2: server certificate OK, Y=04fc6f80, server signature OK (sig=30460221)
+mallory  21:38:17  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:17  handshake with server complete: X=04be740a Y=04fc6f80
+mallory  21:38:17  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|dd4525bf..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:17  sent encrypted frame to server: counter=0 ciphertext=7b04c5fb (568 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=1 ciphertext=3038b36a (563 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=2 ciphertext=2a31bbaa (565 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:17  handshake step 1: sent certificate M3 and fresh X=0425cf22
+mallory  21:38:17  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:17  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:17  certificate server: name OK (expected server)
+mallory  21:38:17  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:17  certificate server: ACCEPTED
+mallory  21:38:17  handshake step 2: server certificate OK, Y=04852a2a, server signature OK (sig=30440220)
+mallory  21:38:17  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:17  handshake with server complete: X=0425cf22 Y=04852a2a
+mallory  21:38:17  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|cf1878a9..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:17  sent encrypted frame to server: counter=0 ciphertext=4ff2c3ec (568 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=1 ciphertext=563c7120 (563 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=2 ciphertext=55c4f81b (565 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:17  handshake step 1: sent certificate M3 and fresh X=04fff96b
+mallory  21:38:17  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:17  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:17  certificate server: name OK (expected server)
+mallory  21:38:17  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:17  certificate server: ACCEPTED
+mallory  21:38:17  handshake step 2: server certificate OK, Y=041a6041, server signature OK (sig=30460221)
+mallory  21:38:17  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:17  handshake with server complete: X=04fff96b Y=041a6041
+mallory  21:38:17  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|2cb9bc6d..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:17  sent encrypted frame to server: counter=0 ciphertext=cf5c38f1 (568 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=1 ciphertext=32fa5083 (563 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=2 ciphertext=0f0026cc (565 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:17  handshake step 1: sent certificate M3 and fresh X=04a8cfba
+mallory  21:38:17  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:17  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:17  certificate server: name OK (expected server)
+mallory  21:38:17  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:17  certificate server: ACCEPTED
+mallory  21:38:17  handshake step 2: server certificate OK, Y=04ecc32e, server signature OK (sig=30460221)
+mallory  21:38:17  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:17  handshake with server complete: X=04a8cfba Y=04ecc32e
+mallory  21:38:17  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|f1c72a36..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:17  sent encrypted frame to server: counter=0 ciphertext=58d8036a (568 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=1 ciphertext=fcc45761 (563 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=2 ciphertext=28dc8d93 (564 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:17  handshake step 1: sent certificate M3 and fresh X=04d6f9e9
+mallory  21:38:17  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:17  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:17  certificate server: name OK (expected server)
+mallory  21:38:17  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:17  certificate server: ACCEPTED
+mallory  21:38:17  handshake step 2: server certificate OK, Y=044ef3fb, server signature OK (sig=30460221)
+mallory  21:38:17  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:17  handshake with server complete: X=04d6f9e9 Y=044ef3fb
+mallory  21:38:17  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|0a85b075..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:17  sent encrypted frame to server: counter=0 ciphertext=1f8a174c (568 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=1 ciphertext=dd77eabc (563 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=2 ciphertext=78c2e3e0 (565 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:17  handshake step 1: sent certificate M3 and fresh X=048b08ee
+mallory  21:38:17  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:17  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:17  certificate server: name OK (expected server)
+mallory  21:38:17  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:17  certificate server: ACCEPTED
+mallory  21:38:17  handshake step 2: server certificate OK, Y=04cb309f, server signature OK (sig=30460221)
+mallory  21:38:17  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:17  handshake with server complete: X=048b08ee Y=04cb309f
+mallory  21:38:17  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|635a9976..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:17  sent encrypted frame to server: counter=0 ciphertext=3b0f2119 (568 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=1 ciphertext=436c795d (563 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:17  sent encrypted frame to server: counter=2 ciphertext=f01743e1 (565 bytes)
+mallory  21:38:17  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:17  handshake step 1: sent certificate M3 and fresh X=04acfcf9
+mallory  21:38:17  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:17  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:17  certificate server: name OK (expected server)
+mallory  21:38:17  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:17  certificate server: ACCEPTED
+mallory  21:38:17  handshake step 2: server certificate OK, Y=04372853, server signature OK (sig=30460221)
+mallory  21:38:17  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:17  handshake with server complete: X=04acfcf9 Y=04372853
+mallory  21:38:17  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|1fc7dd0a..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:17  sent encrypted frame to server: counter=0 ciphertext=d05e79ca (568 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=1 ciphertext=b94d8ede (563 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=2 ciphertext=d6e8faf1 (565 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:18  handshake step 1: sent certificate M3 and fresh X=044dbb40
+mallory  21:38:18  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:18  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:18  certificate server: name OK (expected server)
+mallory  21:38:18  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:18  certificate server: ACCEPTED
+mallory  21:38:18  handshake step 2: server certificate OK, Y=04132ce5, server signature OK (sig=30460221)
+mallory  21:38:18  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:18  handshake with server complete: X=044dbb40 Y=04132ce5
+mallory  21:38:18  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|571a10cc..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:18  sent encrypted frame to server: counter=0 ciphertext=0b85416c (568 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=1 ciphertext=781f5a43 (563 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=2 ciphertext=0976a410 (565 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:18  handshake step 1: sent certificate M3 and fresh X=04c8cb05
+mallory  21:38:18  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:18  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:18  certificate server: name OK (expected server)
+mallory  21:38:18  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:18  certificate server: ACCEPTED
+mallory  21:38:18  handshake step 2: server certificate OK, Y=043e59e7, server signature OK (sig=30450220)
+mallory  21:38:18  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:18  handshake with server complete: X=04c8cb05 Y=043e59e7
+mallory  21:38:18  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|64eef1ab..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:18  sent encrypted frame to server: counter=0 ciphertext=a32c5b80 (568 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=1 ciphertext=43472e92 (563 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=2 ciphertext=4da91b27 (565 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:18  handshake step 1: sent certificate M3 and fresh X=04c34a24
+mallory  21:38:18  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:18  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:18  certificate server: name OK (expected server)
+mallory  21:38:18  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:18  certificate server: ACCEPTED
+mallory  21:38:18  handshake step 2: server certificate OK, Y=0494d995, server signature OK (sig=30450220)
+mallory  21:38:18  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:18  handshake with server complete: X=04c34a24 Y=0494d995
+mallory  21:38:18  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|5f8aaf15..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:18  sent encrypted frame to server: counter=0 ciphertext=d308dfe7 (568 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=1 ciphertext=725c6d3f (563 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=2 ciphertext=3fe5326d (565 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:18  A3: logged in as M3 WITHOUT x_M on attempt 35 (guess e'=9 matched the server's e=9)
+mallory  21:38:18  A3 run 1: logged in WITHOUT x_M after 35 attempt(s) (= 35 connection(s))
+mallory  21:38:18  handshake step 1: sent certificate M3 and fresh X=047718b7
+mallory  21:38:18  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:18  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:18  certificate server: name OK (expected server)
+mallory  21:38:18  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:18  certificate server: ACCEPTED
+mallory  21:38:18  handshake step 2: server certificate OK, Y=047ff852, server signature OK (sig=30460221)
+mallory  21:38:18  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:18  handshake with server complete: X=047718b7 Y=047ff852
+mallory  21:38:18  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|0f696214..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:18  sent encrypted frame to server: counter=0 ciphertext=e090cd90 (568 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=1 ciphertext=77b83e1e (563 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=2 ciphertext=6557f5bd (565 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:18  handshake step 1: sent certificate M3 and fresh X=04bfd499
+mallory  21:38:18  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:18  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:18  certificate server: name OK (expected server)
+mallory  21:38:18  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:18  certificate server: ACCEPTED
+mallory  21:38:18  handshake step 2: server certificate OK, Y=04a1f374, server signature OK (sig=30450221)
+mallory  21:38:18  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:18  handshake with server complete: X=04bfd499 Y=04a1f374
+mallory  21:38:18  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|8fdeffa9..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:18  sent encrypted frame to server: counter=0 ciphertext=5d98d871 (568 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=1 ciphertext=7ea67845 (563 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=2 ciphertext=8cb6eea0 (565 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:18  handshake step 1: sent certificate M3 and fresh X=0471fd39
+mallory  21:38:18  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:18  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:18  certificate server: name OK (expected server)
+mallory  21:38:18  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:18  certificate server: ACCEPTED
+mallory  21:38:18  handshake step 2: server certificate OK, Y=0486477e, server signature OK (sig=30450220)
+mallory  21:38:18  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:18  handshake with server complete: X=0471fd39 Y=0486477e
+mallory  21:38:18  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|e62f4f61..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:18  sent encrypted frame to server: counter=0 ciphertext=4bb9c0d5 (568 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=1 ciphertext=37c663aa (563 bytes)
+mallory  21:38:18  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:18  sent encrypted frame to server: counter=2 ciphertext=fc7b95b9 (565 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:19  handshake step 1: sent certificate M3 and fresh X=0448da50
+mallory  21:38:19  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:19  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:19  certificate server: name OK (expected server)
+mallory  21:38:19  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:19  certificate server: ACCEPTED
+mallory  21:38:19  handshake step 2: server certificate OK, Y=046d6ab4, server signature OK (sig=30460221)
+mallory  21:38:19  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:19  handshake with server complete: X=0448da50 Y=046d6ab4
+mallory  21:38:19  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|71e1bbe4..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:19  sent encrypted frame to server: counter=0 ciphertext=f2f499ad (568 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=1 ciphertext=e2b05253 (563 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=2 ciphertext=69486d82 (565 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:19  handshake step 1: sent certificate M3 and fresh X=041ba142
+mallory  21:38:19  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:19  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:19  certificate server: name OK (expected server)
+mallory  21:38:19  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:19  certificate server: ACCEPTED
+mallory  21:38:19  handshake step 2: server certificate OK, Y=04282306, server signature OK (sig=30440220)
+mallory  21:38:19  handshake step 3: sent member signature (sig=3043021f)
+mallory  21:38:19  handshake with server complete: X=041ba142 Y=04282306
+mallory  21:38:19  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|6d097320..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:19  sent encrypted frame to server: counter=0 ciphertext=41671f88 (568 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=1 ciphertext=a4f1d0d7 (563 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=2 ciphertext=5dec2094 (565 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:19  handshake step 1: sent certificate M3 and fresh X=040e1987
+mallory  21:38:19  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:19  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:19  certificate server: name OK (expected server)
+mallory  21:38:19  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:19  certificate server: ACCEPTED
+mallory  21:38:19  handshake step 2: server certificate OK, Y=046e20a6, server signature OK (sig=30460221)
+mallory  21:38:19  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:19  handshake with server complete: X=040e1987 Y=046e20a6
+mallory  21:38:19  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|5b7001ef..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:19  sent encrypted frame to server: counter=0 ciphertext=da30dd9f (568 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=1 ciphertext=4c7f5c61 (563 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=2 ciphertext=24a5d537 (564 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:19  A3: logged in as M3 WITHOUT x_M on attempt 6 (guess e'=b matched the server's e=b)
+mallory  21:38:19  A3 run 2: logged in WITHOUT x_M after 6 attempt(s) (= 6 connection(s))
+mallory  21:38:19  handshake step 1: sent certificate M3 and fresh X=04697551
+mallory  21:38:19  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:19  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:19  certificate server: name OK (expected server)
+mallory  21:38:19  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:19  certificate server: ACCEPTED
+mallory  21:38:19  handshake step 2: server certificate OK, Y=04ddfe67, server signature OK (sig=30450220)
+mallory  21:38:19  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:19  handshake with server complete: X=04697551 Y=04ddfe67
+mallory  21:38:19  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|1eb73e25..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:19  sent encrypted frame to server: counter=0 ciphertext=dd541825 (568 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=1 ciphertext=7ec48425 (563 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=2 ciphertext=81516e0f (563 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:19  handshake step 1: sent certificate M3 and fresh X=046b7b72
+mallory  21:38:19  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:19  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:19  certificate server: name OK (expected server)
+mallory  21:38:19  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:19  certificate server: ACCEPTED
+mallory  21:38:19  handshake step 2: server certificate OK, Y=047f6d48, server signature OK (sig=30450221)
+mallory  21:38:19  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:19  handshake with server complete: X=046b7b72 Y=047f6d48
+mallory  21:38:19  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|9241f363..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:19  sent encrypted frame to server: counter=0 ciphertext=77c1ed44 (568 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=1 ciphertext=4a5a972d (563 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=2 ciphertext=a69dc0d2 (564 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:19  handshake step 1: sent certificate M3 and fresh X=0412128a
+mallory  21:38:19  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:19  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:19  certificate server: name OK (expected server)
+mallory  21:38:19  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:19  certificate server: ACCEPTED
+mallory  21:38:19  handshake step 2: server certificate OK, Y=040464c8, server signature OK (sig=30450220)
+mallory  21:38:19  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:19  handshake with server complete: X=0412128a Y=040464c8
+mallory  21:38:19  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|4205b67a..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:19  sent encrypted frame to server: counter=0 ciphertext=de65c5c5 (568 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=1 ciphertext=2e164ee5 (563 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:19  sent encrypted frame to server: counter=2 ciphertext=cda0d762 (565 bytes)
+mallory  21:38:19  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:19  handshake step 1: sent certificate M3 and fresh X=040dbf76
+mallory  21:38:19  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:19  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:19  certificate server: name OK (expected server)
+mallory  21:38:19  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:19  certificate server: ACCEPTED
+mallory  21:38:19  handshake step 2: server certificate OK, Y=0493cf8f, server signature OK (sig=30450220)
+mallory  21:38:19  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:19  handshake with server complete: X=040dbf76 Y=0493cf8f
+mallory  21:38:19  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|40478411..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:19  sent encrypted frame to server: counter=0 ciphertext=2d9f7a67 (568 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=1 ciphertext=0e782c41 (563 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=2 ciphertext=a88b3959 (565 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:20  handshake step 1: sent certificate M3 and fresh X=041f9369
+mallory  21:38:20  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:20  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:20  certificate server: name OK (expected server)
+mallory  21:38:20  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:20  certificate server: ACCEPTED
+mallory  21:38:20  handshake step 2: server certificate OK, Y=047fa5a4, server signature OK (sig=30460221)
+mallory  21:38:20  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:20  handshake with server complete: X=041f9369 Y=047fa5a4
+mallory  21:38:20  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|e11ee9ae..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:20  sent encrypted frame to server: counter=0 ciphertext=09611662 (568 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=1 ciphertext=ebb17548 (563 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=2 ciphertext=2e591d47 (565 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:20  handshake step 1: sent certificate M3 and fresh X=044013b4
+mallory  21:38:20  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:20  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:20  certificate server: name OK (expected server)
+mallory  21:38:20  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:20  certificate server: ACCEPTED
+mallory  21:38:20  handshake step 2: server certificate OK, Y=0419780a, server signature OK (sig=30440220)
+mallory  21:38:20  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:20  handshake with server complete: X=044013b4 Y=0419780a
+mallory  21:38:20  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|bb34c9cc..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:20  sent encrypted frame to server: counter=0 ciphertext=22b01f05 (568 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=1 ciphertext=c4f2fadc (563 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=2 ciphertext=47f05d7d (565 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:20  handshake step 1: sent certificate M3 and fresh X=0463e172
+mallory  21:38:20  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:20  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:20  certificate server: name OK (expected server)
+mallory  21:38:20  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:20  certificate server: ACCEPTED
+mallory  21:38:20  handshake step 2: server certificate OK, Y=0435fb9a, server signature OK (sig=30460221)
+mallory  21:38:20  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:20  handshake with server complete: X=0463e172 Y=0435fb9a
+mallory  21:38:20  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|52a974e0..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:20  sent encrypted frame to server: counter=0 ciphertext=6c2fa362 (568 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=1 ciphertext=9618a57a (563 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=2 ciphertext=f3037410 (565 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:20  A3: logged in as M3 WITHOUT x_M on attempt 7 (guess e'=0 matched the server's e=0)
+mallory  21:38:20  A3 run 3: logged in WITHOUT x_M after 7 attempt(s) (= 7 connection(s))
+mallory  21:38:20  handshake step 1: sent certificate M3 and fresh X=048099f3
+mallory  21:38:20  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:20  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:20  certificate server: name OK (expected server)
+mallory  21:38:20  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:20  certificate server: ACCEPTED
+mallory  21:38:20  handshake step 2: server certificate OK, Y=0436f731, server signature OK (sig=30440220)
+mallory  21:38:20  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:20  handshake with server complete: X=048099f3 Y=0436f731
+mallory  21:38:20  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|034a587e..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:20  sent encrypted frame to server: counter=0 ciphertext=deab37a3 (568 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=1 ciphertext=c136164c (563 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=2 ciphertext=65655ecd (565 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:20  handshake step 1: sent certificate M3 and fresh X=043a3ff0
+mallory  21:38:20  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:20  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:20  certificate server: name OK (expected server)
+mallory  21:38:20  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:20  certificate server: ACCEPTED
+mallory  21:38:20  handshake step 2: server certificate OK, Y=043114b1, server signature OK (sig=30450220)
+mallory  21:38:20  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:20  handshake with server complete: X=043a3ff0 Y=043114b1
+mallory  21:38:20  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|cfd54b21..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:20  sent encrypted frame to server: counter=0 ciphertext=6326e1b9 (568 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=1 ciphertext=127fd638 (563 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=2 ciphertext=e4611fc8 (565 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:20  handshake step 1: sent certificate M3 and fresh X=048524cf
+mallory  21:38:20  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:20  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:20  certificate server: name OK (expected server)
+mallory  21:38:20  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:20  certificate server: ACCEPTED
+mallory  21:38:20  handshake step 2: server certificate OK, Y=045e0c98, server signature OK (sig=30450221)
+mallory  21:38:20  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:20  handshake with server complete: X=048524cf Y=045e0c98
+mallory  21:38:20  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|b86f3e9e..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:20  sent encrypted frame to server: counter=0 ciphertext=01e94fe2 (568 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=1 ciphertext=5b163747 (563 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:20  sent encrypted frame to server: counter=2 ciphertext=6b986613 (565 bytes)
+mallory  21:38:20  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:21  handshake step 1: sent certificate M3 and fresh X=040b60af
+mallory  21:38:21  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:21  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:21  certificate server: name OK (expected server)
+mallory  21:38:21  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:21  certificate server: ACCEPTED
+mallory  21:38:21  handshake step 2: server certificate OK, Y=044bbc47, server signature OK (sig=30460221)
+mallory  21:38:21  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:21  handshake with server complete: X=040b60af Y=044bbc47
+mallory  21:38:21  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|b64bd99b..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:21  sent encrypted frame to server: counter=0 ciphertext=70f86cb0 (568 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=1 ciphertext=4bf6f549 (562 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=2 ciphertext=3a61f6c3 (565 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:21  handshake step 1: sent certificate M3 and fresh X=045f8b5d
+mallory  21:38:21  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:21  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:21  certificate server: name OK (expected server)
+mallory  21:38:21  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:21  certificate server: ACCEPTED
+mallory  21:38:21  handshake step 2: server certificate OK, Y=04baf236, server signature OK (sig=30450221)
+mallory  21:38:21  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:21  handshake with server complete: X=045f8b5d Y=04baf236
+mallory  21:38:21  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|20f3d3f9..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:21  sent encrypted frame to server: counter=0 ciphertext=30588478 (568 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=1 ciphertext=0c516992 (563 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=2 ciphertext=2442614a (565 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:21  handshake step 1: sent certificate M3 and fresh X=040a7f49
+mallory  21:38:21  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:21  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:21  certificate server: name OK (expected server)
+mallory  21:38:21  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:21  certificate server: ACCEPTED
+mallory  21:38:21  handshake step 2: server certificate OK, Y=041af318, server signature OK (sig=30450221)
+mallory  21:38:21  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:21  handshake with server complete: X=040a7f49 Y=041af318
+mallory  21:38:21  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|0f1b79ce..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:21  sent encrypted frame to server: counter=0 ciphertext=69478e2f (568 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=1 ciphertext=6f0827a5 (563 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=2 ciphertext=8662c734 (565 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:21  handshake step 1: sent certificate M3 and fresh X=04111a70
+mallory  21:38:21  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:21  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:21  certificate server: name OK (expected server)
+mallory  21:38:21  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:21  certificate server: ACCEPTED
+mallory  21:38:21  handshake step 2: server certificate OK, Y=045fbb8a, server signature OK (sig=30450221)
+mallory  21:38:21  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:21  handshake with server complete: X=04111a70 Y=045fbb8a
+mallory  21:38:21  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|c8e0b188..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:21  sent encrypted frame to server: counter=0 ciphertext=587664c1 (568 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=1 ciphertext=1b96ef2c (563 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=2 ciphertext=715f3241 (565 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:21  handshake step 1: sent certificate M3 and fresh X=046e1301
+mallory  21:38:21  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:21  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:21  certificate server: name OK (expected server)
+mallory  21:38:21  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:21  certificate server: ACCEPTED
+mallory  21:38:21  handshake step 2: server certificate OK, Y=044325fc, server signature OK (sig=30460221)
+mallory  21:38:21  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:21  handshake with server complete: X=046e1301 Y=044325fc
+mallory  21:38:21  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|3843d9d5..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:21  sent encrypted frame to server: counter=0 ciphertext=140b352d (568 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=1 ciphertext=232bee3a (563 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:21  sent encrypted frame to server: counter=2 ciphertext=22d0719b (565 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:21  handshake step 1: sent certificate M3 and fresh X=042f3cca
+mallory  21:38:21  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:21  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:21  certificate server: name OK (expected server)
+mallory  21:38:21  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:21  certificate server: ACCEPTED
+mallory  21:38:21  handshake step 2: server certificate OK, Y=0438c032, server signature OK (sig=30460221)
+mallory  21:38:21  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:21  handshake with server complete: X=042f3cca Y=0438c032
+mallory  21:38:21  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|89a0f0c6..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:21  sent encrypted frame to server: counter=0 ciphertext=22e56530 (568 bytes)
+mallory  21:38:21  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=1 ciphertext=663050a9 (563 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=2 ciphertext=4a448371 (565 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:22  handshake step 1: sent certificate M3 and fresh X=040c9418
+mallory  21:38:22  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:22  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:22  certificate server: name OK (expected server)
+mallory  21:38:22  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:22  certificate server: ACCEPTED
+mallory  21:38:22  handshake step 2: server certificate OK, Y=04620653, server signature OK (sig=30450220)
+mallory  21:38:22  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:22  handshake with server complete: X=040c9418 Y=04620653
+mallory  21:38:22  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|b0247179..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:22  sent encrypted frame to server: counter=0 ciphertext=e945c086 (568 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=1 ciphertext=ee8110fa (563 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=2 ciphertext=b5b78661 (565 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:22  handshake step 1: sent certificate M3 and fresh X=048eea2c
+mallory  21:38:22  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:22  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:22  certificate server: name OK (expected server)
+mallory  21:38:22  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:22  certificate server: ACCEPTED
+mallory  21:38:22  handshake step 2: server certificate OK, Y=04735d70, server signature OK (sig=30450220)
+mallory  21:38:22  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:22  handshake with server complete: X=048eea2c Y=04735d70
+mallory  21:38:22  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|532e4c6c..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:22  sent encrypted frame to server: counter=0 ciphertext=fb091ccf (568 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=1 ciphertext=c60dc8cf (563 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=2 ciphertext=84b07402 (565 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:22  handshake step 1: sent certificate M3 and fresh X=04929a97
+mallory  21:38:22  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:22  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:22  certificate server: name OK (expected server)
+mallory  21:38:22  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:22  certificate server: ACCEPTED
+mallory  21:38:22  handshake step 2: server certificate OK, Y=0489afa1, server signature OK (sig=30460221)
+mallory  21:38:22  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:22  handshake with server complete: X=04929a97 Y=0489afa1
+mallory  21:38:22  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|981dc691..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:22  sent encrypted frame to server: counter=0 ciphertext=0270c530 (568 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=1 ciphertext=ee6a705e (562 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=2 ciphertext=0252db31 (565 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:22  handshake step 1: sent certificate M3 and fresh X=04b14d78
+mallory  21:38:22  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:22  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:22  certificate server: name OK (expected server)
+mallory  21:38:22  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:22  certificate server: ACCEPTED
+mallory  21:38:22  handshake step 2: server certificate OK, Y=042714aa, server signature OK (sig=30460221)
+mallory  21:38:22  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:22  handshake with server complete: X=04b14d78 Y=042714aa
+mallory  21:38:22  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|a19490ca..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:22  sent encrypted frame to server: counter=0 ciphertext=1977bac1 (568 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=1 ciphertext=09a44b12 (563 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=2 ciphertext=87e6b229 (565 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:22  handshake step 1: sent certificate M3 and fresh X=04ce239d
+mallory  21:38:22  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:22  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:22  certificate server: name OK (expected server)
+mallory  21:38:22  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:22  certificate server: ACCEPTED
+mallory  21:38:22  handshake step 2: server certificate OK, Y=04e13b99, server signature OK (sig=30450220)
+mallory  21:38:22  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:22  handshake with server complete: X=04ce239d Y=04e13b99
+mallory  21:38:22  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|09331814..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:22  sent encrypted frame to server: counter=0 ciphertext=a2be9d8c (568 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=1 ciphertext=102b8890 (563 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=2 ciphertext=9bac3aa4 (565 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:22  handshake step 1: sent certificate M3 and fresh X=042081b5
+mallory  21:38:22  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:22  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:22  certificate server: name OK (expected server)
+mallory  21:38:22  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:22  certificate server: ACCEPTED
+mallory  21:38:22  handshake step 2: server certificate OK, Y=04a00f85, server signature OK (sig=30450220)
+mallory  21:38:22  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:22  handshake with server complete: X=042081b5 Y=04a00f85
+mallory  21:38:22  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|afbc5281..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:22  sent encrypted frame to server: counter=0 ciphertext=6ba33be3 (568 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=1 ciphertext=83202e47 (563 bytes)
+mallory  21:38:22  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:22  sent encrypted frame to server: counter=2 ciphertext=af5578d6 (565 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:23  handshake step 1: sent certificate M3 and fresh X=04659738
+mallory  21:38:23  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:23  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:23  certificate server: name OK (expected server)
+mallory  21:38:23  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:23  certificate server: ACCEPTED
+mallory  21:38:23  handshake step 2: server certificate OK, Y=04dea630, server signature OK (sig=30450220)
+mallory  21:38:23  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:23  handshake with server complete: X=04659738 Y=04dea630
+mallory  21:38:23  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|a49517dc..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:23  sent encrypted frame to server: counter=0 ciphertext=e35b4f2d (568 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=1 ciphertext=8d4929de (563 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=2 ciphertext=8ef071a4 (565 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:23  handshake step 1: sent certificate M3 and fresh X=04050a21
+mallory  21:38:23  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:23  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:23  certificate server: name OK (expected server)
+mallory  21:38:23  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:23  certificate server: ACCEPTED
+mallory  21:38:23  handshake step 2: server certificate OK, Y=043b1b62, server signature OK (sig=30460221)
+mallory  21:38:23  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:23  handshake with server complete: X=04050a21 Y=043b1b62
+mallory  21:38:23  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|b0b4b9ce..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:23  sent encrypted frame to server: counter=0 ciphertext=c8f57d3b (568 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=1 ciphertext=231993b5 (563 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=2 ciphertext=12d09b6a (565 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:23  handshake step 1: sent certificate M3 and fresh X=04fb6a08
+mallory  21:38:23  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:23  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:23  certificate server: name OK (expected server)
+mallory  21:38:23  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:23  certificate server: ACCEPTED
+mallory  21:38:23  handshake step 2: server certificate OK, Y=04b2e89a, server signature OK (sig=30460221)
+mallory  21:38:23  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:23  handshake with server complete: X=04fb6a08 Y=04b2e89a
+mallory  21:38:23  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|0543df65..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:23  sent encrypted frame to server: counter=0 ciphertext=143f6bba (568 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=1 ciphertext=a0585eed (563 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=2 ciphertext=0a7131df (565 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:23  handshake step 1: sent certificate M3 and fresh X=049b4457
+mallory  21:38:23  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:23  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:23  certificate server: name OK (expected server)
+mallory  21:38:23  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:23  certificate server: ACCEPTED
+mallory  21:38:23  handshake step 2: server certificate OK, Y=047e75b0, server signature OK (sig=30450221)
+mallory  21:38:23  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:23  handshake with server complete: X=049b4457 Y=047e75b0
+mallory  21:38:23  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|7237c4f1..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:23  sent encrypted frame to server: counter=0 ciphertext=ee9e3b1d (568 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=1 ciphertext=48ee7a60 (563 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=2 ciphertext=29e91e65 (565 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:23  handshake step 1: sent certificate M3 and fresh X=049a6027
+mallory  21:38:23  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:23  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:23  certificate server: name OK (expected server)
+mallory  21:38:23  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:23  certificate server: ACCEPTED
+mallory  21:38:23  handshake step 2: server certificate OK, Y=04a7ebee, server signature OK (sig=30460221)
+mallory  21:38:23  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:23  handshake with server complete: X=049a6027 Y=04a7ebee
+mallory  21:38:23  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|56415102..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:23  sent encrypted frame to server: counter=0 ciphertext=49f84235 (568 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=1 ciphertext=f80a643d (563 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=2 ciphertext=cbb0323e (565 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:23  handshake step 1: sent certificate M3 and fresh X=041c9cb2
+mallory  21:38:23  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:23  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:23  certificate server: name OK (expected server)
+mallory  21:38:23  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:23  certificate server: ACCEPTED
+mallory  21:38:23  handshake step 2: server certificate OK, Y=0461ec8f, server signature OK (sig=30440220)
+mallory  21:38:23  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:23  handshake with server complete: X=041c9cb2 Y=0461ec8f
+mallory  21:38:23  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|8b16e082..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:23  sent encrypted frame to server: counter=0 ciphertext=fe098786 (568 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=1 ciphertext=5d0207b8 (563 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:23  sent encrypted frame to server: counter=2 ciphertext=835ca90c (565 bytes)
+mallory  21:38:23  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:23  handshake step 1: sent certificate M3 and fresh X=045cc2b0
+mallory  21:38:23  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:23  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:23  certificate server: name OK (expected server)
+mallory  21:38:23  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:23  certificate server: ACCEPTED
+mallory  21:38:23  handshake step 2: server certificate OK, Y=0423abf4, server signature OK (sig=30450220)
+mallory  21:38:23  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:23  handshake with server complete: X=045cc2b0 Y=0423abf4
+mallory  21:38:23  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|1079b2d4..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:23  sent encrypted frame to server: counter=0 ciphertext=f8bd637e (568 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=1 ciphertext=2dd39387 (563 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=2 ciphertext=9659fae1 (565 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:24  handshake step 1: sent certificate M3 and fresh X=0409b697
+mallory  21:38:24  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:24  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:24  certificate server: name OK (expected server)
+mallory  21:38:24  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:24  certificate server: ACCEPTED
+mallory  21:38:24  handshake step 2: server certificate OK, Y=04c9abae, server signature OK (sig=30440220)
+mallory  21:38:24  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:24  handshake with server complete: X=0409b697 Y=04c9abae
+mallory  21:38:24  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|1953a61b..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:24  sent encrypted frame to server: counter=0 ciphertext=bbf5a18a (568 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=1 ciphertext=1813439b (563 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=2 ciphertext=f27b83f7 (565 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:24  handshake step 1: sent certificate M3 and fresh X=0494e092
+mallory  21:38:24  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:24  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:24  certificate server: name OK (expected server)
+mallory  21:38:24  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:24  certificate server: ACCEPTED
+mallory  21:38:24  handshake step 2: server certificate OK, Y=04c2ca2b, server signature OK (sig=30450220)
+mallory  21:38:24  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:24  handshake with server complete: X=0494e092 Y=04c2ca2b
+mallory  21:38:24  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|270fa23b..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:24  sent encrypted frame to server: counter=0 ciphertext=5e2f9aac (568 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=1 ciphertext=30d52777 (563 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=2 ciphertext=6cfc5c6d (565 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:24  handshake step 1: sent certificate M3 and fresh X=0445a9b6
+mallory  21:38:24  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:24  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:24  certificate server: name OK (expected server)
+mallory  21:38:24  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:24  certificate server: ACCEPTED
+mallory  21:38:24  handshake step 2: server certificate OK, Y=042345b2, server signature OK (sig=30440220)
+mallory  21:38:24  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:24  handshake with server complete: X=0445a9b6 Y=042345b2
+mallory  21:38:24  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|013a83dc..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:24  sent encrypted frame to server: counter=0 ciphertext=ffdfe8e5 (568 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=1 ciphertext=5f950bd6 (563 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=2 ciphertext=697ab0fe (565 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:24  handshake step 1: sent certificate M3 and fresh X=049ef30c
+mallory  21:38:24  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:24  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:24  certificate server: name OK (expected server)
+mallory  21:38:24  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:24  certificate server: ACCEPTED
+mallory  21:38:24  handshake step 2: server certificate OK, Y=04699438, server signature OK (sig=30450220)
+mallory  21:38:24  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:24  handshake with server complete: X=049ef30c Y=04699438
+mallory  21:38:24  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|1c57bf26..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:24  sent encrypted frame to server: counter=0 ciphertext=c656227e (568 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=1 ciphertext=00b2c6b9 (563 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=2 ciphertext=72435dee (565 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:24  handshake step 1: sent certificate M3 and fresh X=04b2fcc8
+mallory  21:38:24  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:24  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:24  certificate server: name OK (expected server)
+mallory  21:38:24  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:24  certificate server: ACCEPTED
+mallory  21:38:24  handshake step 2: server certificate OK, Y=044f0b44, server signature OK (sig=30440220)
+mallory  21:38:24  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:24  handshake with server complete: X=04b2fcc8 Y=044f0b44
+mallory  21:38:24  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|fb185ff6..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:24  sent encrypted frame to server: counter=0 ciphertext=fcdfeb47 (568 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=1 ciphertext=6ad4c00a (562 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=2 ciphertext=f5be1218 (565 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:24  handshake step 1: sent certificate M3 and fresh X=040b1f9c
+mallory  21:38:24  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:24  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:24  certificate server: name OK (expected server)
+mallory  21:38:24  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:24  certificate server: ACCEPTED
+mallory  21:38:24  handshake step 2: server certificate OK, Y=043b395d, server signature OK (sig=30450220)
+mallory  21:38:24  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:24  handshake with server complete: X=040b1f9c Y=043b395d
+mallory  21:38:24  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|b50622fa..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:24  sent encrypted frame to server: counter=0 ciphertext=b7c6a94f (568 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=1 ciphertext=980a01c7 (563 bytes)
+mallory  21:38:24  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:24  sent encrypted frame to server: counter=2 ciphertext=0df78db8 (565 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:25  handshake step 1: sent certificate M3 and fresh X=047df02c
+mallory  21:38:25  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:25  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:25  certificate server: name OK (expected server)
+mallory  21:38:25  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:25  certificate server: ACCEPTED
+mallory  21:38:25  handshake step 2: server certificate OK, Y=0499247c, server signature OK (sig=30450220)
+mallory  21:38:25  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:25  handshake with server complete: X=047df02c Y=0499247c
+mallory  21:38:25  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|f0eba399..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:25  sent encrypted frame to server: counter=0 ciphertext=b0ae700f (568 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=1 ciphertext=f9caec3c (563 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=2 ciphertext=206f307f (565 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:25  handshake step 1: sent certificate M3 and fresh X=041ecce5
+mallory  21:38:25  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:25  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:25  certificate server: name OK (expected server)
+mallory  21:38:25  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:25  certificate server: ACCEPTED
+mallory  21:38:25  handshake step 2: server certificate OK, Y=045c54de, server signature OK (sig=30440220)
+mallory  21:38:25  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:25  handshake with server complete: X=041ecce5 Y=045c54de
+mallory  21:38:25  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|10747563..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:25  sent encrypted frame to server: counter=0 ciphertext=228b3433 (568 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=1 ciphertext=7e37dd30 (563 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=2 ciphertext=78d2396b (565 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:25  handshake step 1: sent certificate M3 and fresh X=04653b72
+mallory  21:38:25  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:25  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:25  certificate server: name OK (expected server)
+mallory  21:38:25  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:25  certificate server: ACCEPTED
+mallory  21:38:25  handshake step 2: server certificate OK, Y=04967a52, server signature OK (sig=30450221)
+mallory  21:38:25  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:25  handshake with server complete: X=04653b72 Y=04967a52
+mallory  21:38:25  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|e65a73f7..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:25  sent encrypted frame to server: counter=0 ciphertext=182c5849 (568 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=1 ciphertext=bf99718f (563 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=2 ciphertext=d1f07a74 (565 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:25  handshake step 1: sent certificate M3 and fresh X=04774123
+mallory  21:38:25  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:25  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:25  certificate server: name OK (expected server)
+mallory  21:38:25  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:25  certificate server: ACCEPTED
+mallory  21:38:25  handshake step 2: server certificate OK, Y=04ce62ea, server signature OK (sig=30440220)
+mallory  21:38:25  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:25  handshake with server complete: X=04774123 Y=04ce62ea
+mallory  21:38:25  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|adaf08e9..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:25  sent encrypted frame to server: counter=0 ciphertext=f14335e1 (568 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=1 ciphertext=eca9a29b (563 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=2 ciphertext=d4fb83a6 (565 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:25  handshake step 1: sent certificate M3 and fresh X=041414a4
+mallory  21:38:25  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:25  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:25  certificate server: name OK (expected server)
+mallory  21:38:25  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:25  certificate server: ACCEPTED
+mallory  21:38:25  handshake step 2: server certificate OK, Y=04a92f3f, server signature OK (sig=30440220)
+mallory  21:38:25  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:25  handshake with server complete: X=041414a4 Y=04a92f3f
+mallory  21:38:25  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|764abb4e..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:25  sent encrypted frame to server: counter=0 ciphertext=eafa6e4a (568 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=1 ciphertext=ff079916 (563 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=2 ciphertext=46752e97 (563 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:25  handshake step 1: sent certificate M3 and fresh X=0488b2b7
+mallory  21:38:25  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:25  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:25  certificate server: name OK (expected server)
+mallory  21:38:25  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:25  certificate server: ACCEPTED
+mallory  21:38:25  handshake step 2: server certificate OK, Y=04123088, server signature OK (sig=30460221)
+mallory  21:38:25  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:25  handshake with server complete: X=0488b2b7 Y=04123088
+mallory  21:38:25  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|f1cea86c..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:25  sent encrypted frame to server: counter=0 ciphertext=23dfb602 (568 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=1 ciphertext=88c2bdd1 (562 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:25  sent encrypted frame to server: counter=2 ciphertext=55ebe34d (565 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:25  handshake step 1: sent certificate M3 and fresh X=0461e69b
+mallory  21:38:25  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:25  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:25  certificate server: name OK (expected server)
+mallory  21:38:25  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:25  certificate server: ACCEPTED
+mallory  21:38:25  handshake step 2: server certificate OK, Y=049a1f1c, server signature OK (sig=30460221)
+mallory  21:38:25  handshake step 3: sent member signature (sig=30460221)
+mallory  21:38:25  handshake with server complete: X=0461e69b Y=049a1f1c
+mallory  21:38:25  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|629adb07..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:25  sent encrypted frame to server: counter=0 ciphertext=4d960617 (568 bytes)
+mallory  21:38:25  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=1 ciphertext=50a7a576 (563 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=2 ciphertext=5e1560e8 (565 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:26  handshake step 1: sent certificate M3 and fresh X=04aef591
+mallory  21:38:26  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:26  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:26  certificate server: name OK (expected server)
+mallory  21:38:26  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:26  certificate server: ACCEPTED
+mallory  21:38:26  handshake step 2: server certificate OK, Y=04d48e83, server signature OK (sig=30450220)
+mallory  21:38:26  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:26  handshake with server complete: X=04aef591 Y=04d48e83
+mallory  21:38:26  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|c9d8d2ed..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:26  sent encrypted frame to server: counter=0 ciphertext=9ae74f5d (568 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=1 ciphertext=297d04e1 (563 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=2 ciphertext=7ff9db13 (565 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:26  A3: logged in as M3 WITHOUT x_M on attempt 36 (guess e'=7 matched the server's e=7)
+mallory  21:38:26  A3 run 4: logged in WITHOUT x_M after 36 attempt(s) (= 36 connection(s))
+mallory  21:38:26  handshake step 1: sent certificate M3 and fresh X=04cab612
+mallory  21:38:26  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:26  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:26  certificate server: name OK (expected server)
+mallory  21:38:26  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:26  certificate server: ACCEPTED
+mallory  21:38:26  handshake step 2: server certificate OK, Y=041ae6c9, server signature OK (sig=30450220)
+mallory  21:38:26  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:26  handshake with server complete: X=04cab612 Y=041ae6c9
+mallory  21:38:26  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|ee0dd8c3..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:26  sent encrypted frame to server: counter=0 ciphertext=cef981da (568 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=1 ciphertext=e860398c (563 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=2 ciphertext=f9dc2ad7 (565 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:26  handshake step 1: sent certificate M3 and fresh X=04c64562
+mallory  21:38:26  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:26  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:26  certificate server: name OK (expected server)
+mallory  21:38:26  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:26  certificate server: ACCEPTED
+mallory  21:38:26  handshake step 2: server certificate OK, Y=04c586de, server signature OK (sig=30460221)
+mallory  21:38:26  handshake step 3: sent member signature (sig=30450220)
+mallory  21:38:26  handshake with server complete: X=04c64562 Y=04c586de
+mallory  21:38:26  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|58817b04..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:26  sent encrypted frame to server: counter=0 ciphertext=6af96571 (568 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=1 ciphertext=850ecdaf (563 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=2 ciphertext=83badea2 (565 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:26  handshake step 1: sent certificate M3 and fresh X=0496ed5f
+mallory  21:38:26  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:26  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:26  certificate server: name OK (expected server)
+mallory  21:38:26  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:26  certificate server: ACCEPTED
+mallory  21:38:26  handshake step 2: server certificate OK, Y=0403d1e6, server signature OK (sig=30440220)
+mallory  21:38:26  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:26  handshake with server complete: X=0496ed5f Y=0403d1e6
+mallory  21:38:26  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|db05af8d..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:26  sent encrypted frame to server: counter=0 ciphertext=92dce36b (568 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=1 ciphertext=b1f4e276 (563 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=2 ciphertext=0a0b6221 (565 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:26  handshake step 1: sent certificate M3 and fresh X=046a0fbf
+mallory  21:38:26  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:26  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:26  certificate server: name OK (expected server)
+mallory  21:38:26  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:26  certificate server: ACCEPTED
+mallory  21:38:26  handshake step 2: server certificate OK, Y=047c19a8, server signature OK (sig=30440220)
+mallory  21:38:26  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:26  handshake with server complete: X=046a0fbf Y=047c19a8
+mallory  21:38:26  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|a72c6226..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:26  sent encrypted frame to server: counter=0 ciphertext=3f92a8c9 (568 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=1 ciphertext=1218203f (563 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=2 ciphertext=ff885d19 (565 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:26  handshake step 1: sent certificate M3 and fresh X=04184306
+mallory  21:38:26  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:26  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:26  certificate server: name OK (expected server)
+mallory  21:38:26  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:26  certificate server: ACCEPTED
+mallory  21:38:26  handshake step 2: server certificate OK, Y=041d3542, server signature OK (sig=30450221)
+mallory  21:38:26  handshake step 3: sent member signature (sig=30430220)
+mallory  21:38:26  handshake with server complete: X=04184306 Y=041d3542
+mallory  21:38:26  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|751e8298..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:26  sent encrypted frame to server: counter=0 ciphertext=110ea983 (568 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=1 ciphertext=5493fabd (563 bytes)
+mallory  21:38:26  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:26  sent encrypted frame to server: counter=2 ciphertext=2e65d2e9 (565 bytes)
+mallory  21:38:27  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:27  handshake step 1: sent certificate M3 and fresh X=04ab8ec0
+mallory  21:38:27  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:27  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:27  certificate server: name OK (expected server)
+mallory  21:38:27  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:27  certificate server: ACCEPTED
+mallory  21:38:27  handshake step 2: server certificate OK, Y=04361868, server signature OK (sig=30450220)
+mallory  21:38:27  handshake step 3: sent member signature (sig=30440220)
+mallory  21:38:27  handshake with server complete: X=04ab8ec0 Y=04361868
+mallory  21:38:27  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|dfd722cd..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:27  sent encrypted frame to server: counter=0 ciphertext=99cccd34 (568 bytes)
+mallory  21:38:27  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:27  sent encrypted frame to server: counter=1 ciphertext=378abae8 (563 bytes)
+mallory  21:38:27  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:27  sent encrypted frame to server: counter=2 ciphertext=3416ec5e (565 bytes)
+mallory  21:38:27  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:27  handshake step 1: sent certificate M3 and fresh X=045f2e44
+mallory  21:38:27  certificate server: founder signature OK (sig=30450220)
+mallory  21:38:27  certificate server: group OK (10005950-13001484-13003584-13004912)
+mallory  21:38:27  certificate server: name OK (expected server)
+mallory  21:38:27  certificate server: expiry OK (expires 2026-12-31, today 2026-12-09)
+mallory  21:38:27  certificate server: ACCEPTED
+mallory  21:38:27  handshake step 2: server certificate OK, Y=04e13d88, server signature OK (sig=30460221)
+mallory  21:38:27  handshake step 3: sent member signature (sig=30450221)
+mallory  21:38:27  handshake with server complete: X=045f2e44 Y=04e13d88
+mallory  21:38:27  session keys with server: HKDF-SHA256 info=ICS505|10005950-13001484-13003584-13004912|channel|794f457c..., 64 bytes -> member->server key + server->member key; x erased; AES-256-GCM channel ON, counters start at 0
+mallory  21:38:27  sent encrypted frame to server: counter=0 ciphertext=a0e96a69 (568 bytes)
+mallory  21:38:27  received encrypted frame from server: counter=0 decryption OK
+mallory  21:38:27  sent encrypted frame to server: counter=1 ciphertext=f752b72d (562 bytes)
+mallory  21:38:27  received encrypted frame from server: counter=1 decryption OK
+mallory  21:38:27  sent encrypted frame to server: counter=2 ciphertext=6c868a83 (565 bytes)
+mallory  21:38:27  received encrypted frame from server: counter=2 decryption OK
+mallory  21:38:27  A3: logged in as M3 WITHOUT x_M on attempt 7 (guess e'=1 matched the server's e=1)
+mallory  21:38:27  A3 run 5: logged in WITHOUT x_M after 7 attempt(s) (= 7 connection(s))
+mallory  21:38:27  A3 summary over 5 run(s): attempts = [35, 6, 7, 36, 7], average = 18.2 (expected ~16 for a 4-bit challenge)
