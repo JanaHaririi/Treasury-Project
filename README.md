@@ -8,6 +8,15 @@ A shared treasury for a group of members, protected with three milestones of cry
 
 GROUP: `10005950-13001484-13003584-13004912` (set in `treasury/config.py`)
 
+## Team
+
+| Name | Student ID |
+|---|---|
+| Jana Mohamed | 10005950 |
+| Aisha Abdelhamid | 13004912 |
+| Youssef Mohamed | 13001484 |
+| Omar Mohammed | 13003584 |
+
 ---
 
 ## Contents
@@ -312,8 +321,10 @@ interactive-login challenge (task 1.7) is only 4 bits, so Mallory logs in as M3 
 login secret `x_M` by guessing it.
 
 M3 registers once as a normal member first. That publishes its **public** login key
-`X_M` to `runtime/data/public/M3.login.json`; Mallory reads only that file and never
-touches `x_M`:
+`X_M` to `runtime/data/public/M3.login.json`. Mallory reads `X_M` from there and never
+touches `x_M` (`runtime/data/M3/login_secret.json`). She does have M3's transport key
+(`runtime/data/M3/private_key.pem`), because the signed handshake needs it to reach M3's
+login at all; A3 attacks the login, not the channel:
 
 ```bash
 python -m treasury.server --name server --weak short-challenge

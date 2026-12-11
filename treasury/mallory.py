@@ -317,7 +317,8 @@ def connect_as(name, host, port, X_M, log):
 def public_login_key(name):
     """M3's PUBLIC login key X_M = g^x_M, read from the public folder only.
 
-    Mallory never opens the member's own folder and never reads x_M."""
+    Mallory never reads x_M (login_secret.json). She does use M3's transport key in
+    connect_as, which the signed handshake needs; A3 attacks the login, not the channel."""
     return login.load_public_login_key(name)
 
 

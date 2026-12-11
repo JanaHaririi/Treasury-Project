@@ -29,7 +29,13 @@ g^z == R * X_M^e = g^z * X_M^(-e') * X_M^e = g^z * X_M^(e-e')   ( = g^z iff e ==
 
 Mallory uses only M3's public login key X_M; she never uses the secret x_M. She reads
 X_M from the public file `runtime/data/public/M3.login.json`, written when M3 registers;
-she never opens `runtime/data/M3/`, which holds x_M.
+she never reads `runtime/data/M3/login_secret.json`, which holds x_M.
+
+Threat model: Mallory does have M3's transport key (`runtime/data/M3/private_key.pem`)
+and certificate. The signed handshake needs that key, so without it she could not even
+reach M3's login. The login secret x_M is separate from the ECDSA key, so the login is a
+second check on top of it: A3 shows that a 4-bit challenge lets someone with a stolen
+transport key, but without x_M, log in as M3.
 
 ## Step 2 · Run with `--weak short-challenge`
 
